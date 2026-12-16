@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recap</title>
+    <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="stylesheet" href="popup.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <div class="popup">
+      <header class="brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1" y="1" width="10" height="10" rx="2.5" fill="currentColor"></rect>
+          <rect x="13" y="1" width="10" height="10" rx="2.5" fill="currentColor"></rect>
+          <rect x="1" y="13" width="10" height="10" rx="2.5" fill="currentColor"></rect>
+          <rect
+            x="14"
+            y="14"
+            width="8"
+            height="8"
+            rx="2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          ></rect>
+        </svg>
+        <span>Recap</span>
+      </header>
+      <main class="content">
+        <div class="intro">
+          <div class="title-row">
+            <svg
+              id="warning-icon"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+              hidden
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7.5v5.5"></path>
+              <path d="M12 16.5h.01"></path>
+            </svg>
+            <h1 id="title" tabindex="-1"></h1>
+          </div>
+          <p id="status" class="status" aria-live="polite"></p>
+        </div>
+        <div id="body" class="content"></div>
+      </main>
+      <footer class="foot">
+        <span
+          >Uses your TCG+ sign-in to fetch results.
+          <a href="../privacy.html" target="_blank" rel="noopener">Privacy</a> · Unofficial</span
+        >
+      </footer>
+    </div>
+  </body>
+</html>

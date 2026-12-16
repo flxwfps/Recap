@@ -1,0 +1,10 @@
+*.csv
+*.zip
+.env*
+.claude/
+.codex/
+dev/
+node_modules/
+.DS_Store
+Thumbs.db
+test/

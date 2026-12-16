@@ -1,0 +1,233 @@
+import { artwork } from './art.js';
+import {
+  finishCounts,
+  tally,
+  winRate,
+  formatPct,
+  formatRecord,
+  bestRecords,
+  shortName,
+  ordinal
+} from '../lib/stats.js';
+
+export const CARD_WIDTH = 2400;
+export const CARD_HEIGHT = 1350;
+
+const CARD_TYPE = {
+  regional: 'Regional',
+  treasure_cup: 'Treasure Cup',
+  championship_finals: 'Finals',
+  extra_grand_battle: 'Grand Battle',
+  lcq: 'LCQ',
+  flame_flame: 'Flame-Flame'
+};
+const headerCache = new WeakMap();
+const latestRequest = new WeakMap();
+
+export async function renderCard(canvas, input) {
+  const request = {};
+  latestRequest.set(canvas, request);
+  const card = cardModel(input);
+  await document.fonts?.ready;
+  if (latestRequest.get(canvas) !== request) return false;
+  const cached = headerCache.get(canvas);
+  if (cached && cached.events === input.events && cached.year === input.year && cached.background === input.background) {
+    cached.drawHeading(card.heading);
+    return true;
+  }
+  canvas.width = CARD_WIDTH;
+  canvas.height = CARD_HEIGHT;
+  const drawHeading = drawCard(canvas.getContext('2d'), card, input.background);
+  headerCache.set(canvas, { events: input.events, year: input.year, background: input.background, drawHeading });
+  return true;
+}
+
+export function describeCard(input) {
+  const card = cardModel(input);
+  const subject = card.name
+    ? `Recap card for ${card.name}, ${card.recapTitle}`
+    : `Recap card, ${card.recapTitle}`;
+  if (card.games === 0) return `${subject}: no games played yet.`;
+  const events = `${card.eventCount} ${card.eventCount === 1 ? 'event' : 'events'}`;
+  const best = card.best
+    .map((result) => `${result.record} at ${result.name}${result.rank ? ` (${result.rank})` : ''}`)
+    .join('; ');
+  const bestText = best ? ` ${bestTitle(card.best.length)}: ${best}.` : '';
+  const finishes = card.finishes.map(({ label, count }) => `${label}: ${count}`).join(', ');
+  return `${subject}: ${card.winRate} win rate, ${card.record} record over ${events}. ${finishes}.${bestText}`;
+}
+
+function cardModel({ playerName, year, events }) {
+  const played = (events ?? [])
+    .filter((event) => event.rounds?.length > 0)
+    .sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''));
+  const totals = tally(played);
+  const name = (playerName ?? '').trim();
+  const cardYear = year ?? (Number((played[0]?.date ?? '').slice(0, 4)) || new Date().getFullYear());
+  const recapTitle = `${cardYear} Recap`;
+  const eventCount = played.length;
+  const record = formatRecord(totals);
+  return {
+    name,
+    recapTitle,
+    heading: name || recapTitle,
+    winRate: formatPct(winRate(totals)),
+    record,
+    games: totals.games,
+    eventCount,
+    finishes: finishCounts(played),
+    rounds: played.map((event) => event.rounds),
+    best: bestRecords(played, 3)
+      .filter((result) => result.w + result.l + result.d > 0)
+      .map((result) => ({
+        city: result.event.city,
+        type: result.event.type,
+        record: result.record,
+        rank: result.event.original
+          ? 'DNF'
+          : result.event.rank == null
+            ? ''
+            : ordinal(result.event.rank),
+        name: shortName(result.event.name, result.event.city)
+      }))
+  };
+}
+
+function bestTitle(count) {
+  return count === 1 ? 'Best result' : 'Best results';
+}
+
+export function cropBackground(image) {
+  const width = Math.max(1, Math.round(Math.min(CARD_WIDTH, image.width, image.height * 16 / 9)));
+  const height = Math.max(1, Math.round(width * CARD_HEIGHT / CARD_WIDTH));
+  const surface = new OffscreenCanvas(width, height);
+  const ratio = Math.max(width / image.width, height / image.height);
+  const w = image.width * ratio;
+  const h = image.height * ratio;
+  surface.getContext('2d').drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
+  return surface.transferToImageBitmap();
+}
+
+function drawCard(ctx, card, background) {
+  ctx.scale(2, 2);
+  const ink = '#fafafa',
+    muted = '#b5b5b5';
+  function box(x, y, w, h, r, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    ctx.fill();
+  }
+  function text(value, x, y, size, width, color = ink, weight = 600, align = 'left') {
+    ctx.textAlign = align;
+    ctx.fillStyle = color;
+    ctx.font = weight + ' ' + size + 'px "Segoe UI", system-ui, sans-serif';
+    ctx.letterSpacing = size > 45 ? '-2px' : '0px';
+    let label = String(value);
+    if (ctx.measureText(label).width > width) {
+      const letters = Array.from(label);
+      while (letters.length && ctx.measureText(letters.join('') + '…').width > width) letters.pop();
+      label = letters.join('') + '…';
+    }
+    ctx.fillText(label, x, y);
+  }
+  box(0, 0, 1200, 675, 0, '#0c0c0c');
+  if (background) {
+    ctx.drawImage(background, 0, 0, 1200, 675);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+    ctx.fillRect(0, 0, 1200, 675);
+  } else {
+    ctx.save();
+    ctx.font = 'bold 6px Consolas, monospace';
+    ctx.textAlign = 'left';
+    ctx.letterSpacing = '0px';
+    ctx.scale(3.05 / ctx.measureText('M').width, 1);
+    const artGradient = ctx.createLinearGradient(0, 0, 0, 505);
+    artGradient.addColorStop(0, '#404040');
+    artGradient.addColorStop(0.42, '#ababab');
+    artGradient.addColorStop(0.78, '#787878');
+    artGradient.addColorStop(1, '#78787800');
+    ctx.fillStyle = artGradient;
+    artwork.forEach((row, i) => ctx.fillText(row, -224, -71 + i * 4.8));
+    ctx.restore();
+  }
+  const shade = ctx.createRadialGradient(278, 355, 72, 278, 355, 208);
+  shade.addColorStop(0, '#090909df');
+  shade.addColorStop(1, '#09090900');
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, 550, 675);
+
+  for (const [x, y] of [
+    [48, 45],
+    [65, 45],
+    [48, 62],
+    [65, 62]
+  ])
+    box(x, y, 14, 14, 3, ink);
+  box(68, 65, 8, 8, 1, '#0c0c0c');
+  text('Recap', 92, 72, 34, 180);
+  text(card.recapTitle.slice(0, 4), 206, 71, 24, 120, muted);
+  const games = card.rounds.flat().filter((r) => r !== 'B');
+  ctx.save();
+  ctx.translate(280, 354);
+  ctx.lineCap = 'round';
+  ctx.lineWidth = Math.min(9, 690 / Math.max(1, games.length));
+  for (const code of games) {
+    ctx.strokeStyle = code === 'W' ? ink : code === 'D' ? '#bcbcbc' : '#777777';
+    ctx.beginPath();
+    ctx.moveTo(0, -190);
+    ctx.lineTo(0, code === 'W' ? -222 : code === 'D' ? -214 : -207);
+    ctx.stroke();
+    ctx.rotate((2 * Math.PI) / games.length);
+  }
+  ctx.restore();
+  text(card.winRate, 280, 369, 88, 358, ink, 700, 'center');
+  text('W I N   R A T E', 280, 416, 18, 260, muted, 600, 'center');
+  text(
+    card.games + ' ' + (card.games === 1 ? 'game' : 'games') + ' played',
+    280,
+    627,
+    23,
+    445,
+    muted,
+    500,
+    'center'
+  );
+  box(548, 102, 632, 549, 35, '#181818e6');
+  const strip = new OffscreenCanvas(1232, 180);
+  strip.getContext('2d').drawImage(ctx.canvas, 1120, 222, 1232, 180, 0, 0, 1232, 180);
+  function drawHeading(heading) {
+    ctx.save();
+    ctx.drawImage(strip, 560, 111, 616, 90);
+    ctx.beginPath();
+    ctx.rect(560, 111, 616, 90);
+    ctx.clip();
+    text(heading, 579, 175, heading.length > 16 ? 36 : 54, 570, ink, 700);
+    ctx.restore();
+  }
+  drawHeading(card.heading);
+  text(
+    card.record + ' record   ·   ' + card.eventCount + (card.eventCount === 1 ? ' event' : ' events'),
+    580,
+    228,
+    32,
+    565,
+    muted,
+    500
+  );
+  box(579, 260, 570, 2, 0, '#383838');
+  text('BEST RESULTS', 580, 305, 24, 400, muted);
+  if (!card.best.length) text('No games yet', 580, 380, 28, 560, muted);
+  card.best.forEach((e, i) => {
+    const y = 370 + i * 104;
+    box(579, y - 33, 110, 45, 23, '#383838');
+    text(e.rank || '—', 634, y - 1, 29, 100, ink, 700, 'center');
+    const type = CARD_TYPE[e.type] || 'Event';
+    const width = Math.min(278, type.length * 14 + 42);
+    box(702, y - 33, width, 45, 23, '#292929');
+    text(type, 702 + width / 2, y - 2, 25, width - 16, ink, 600, 'center');
+    text(e.record, 1148, y, 37, 156, ink, 700, 'right');
+    text(e.name, 580, y + 44, 28, 568, muted, 500);
+  });
+  return drawHeading;
+}
