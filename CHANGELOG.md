@@ -1,0 +1,27 @@
+# Changelog
+
+## 1.1
+
+[How to update without losing your edits](UPDATE.md)
+
+### Top Cut
+
+- Record best-of-three scores from the Round of 32 through the final at Regionals and Nationals. Each match counts once. Recap replaces imported playoff rounds so losses do not count twice.
+- Show the finishing bracket on the recap card. Add an exact placement in My Stats if you know it.
+- Compare Swiss and Top Cut records and win rates in My Stats and Season Story. Both use the same events with confirmed playoff results.
+
+### Event history
+
+- Review new results, possible Top Cuts and events ending in consecutive losses after a sync. Suggestions never edit your record.
+- Import a missing tournament with a TCG+ event link, preview your results and confirm the event type.
+- Use **Edit result** to mark a drop or exclude an event you missed. Restore it later without losing earlier corrections.
+- Keep corrections across syncs and in-place updates in the same browser profile, including when TCG+ changes how it formats an event ID.
+
+### Other changes
+
+- Try an editable sample season without changing your own results.
+- Improved event labels and section icons. Removed the average loss round from Season Story.
+
+## 1.0.0
+
+Initial public release with a season map, tournament statistics, CSV export and shareable recap cards.

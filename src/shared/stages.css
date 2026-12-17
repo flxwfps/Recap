@@ -1,0 +1,12 @@
+.stage-panel { display:grid; gap:22px; font-variant-numeric:tabular-nums; width:100%; }
+.stage-panel > div { display:grid; grid-template-columns:1fr auto auto; gap:10px 20px; align-items:baseline; }
+.stage-panel strong { font-size:17px; }
+.stage-panel span { color:#ccc; font-size:16px; }
+.stage-panel b { min-width:4em; text-align:right; font-size:22px; }
+.stage-panel meter { grid-column:1/-1; width:100%; height:10px; border:none; background:#414141; border-radius:8px; overflow:hidden; --fill:#95d4ff; }
+.stage-panel div:last-child meter { --fill:#b9ef83; }
+.stage-panel meter::-webkit-meter-bar { background:#414141; border:0; height:10px; }
+.stage-panel meter::-webkit-meter-optimum-value { background:var(--fill); border-radius:8px; }
+.stage-panel meter::-moz-meter-bar { background:var(--fill); border-radius:8px; }
+aside .stage-panel { padding:clamp(16px,3vw,40px); background:#222; border-radius:22px; gap:36px; }
+aside .stage-panel b { font-size:clamp(22px,3vw,44px); }

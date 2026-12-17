@@ -1,267 +1,179 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Recap</title>
-    <link rel="stylesheet" href="../shared/base.css" />
-    <link rel="stylesheet" href="stats.css" />
-    <script type="module" src="stats.js"></script>
-  </head>
-  <body>
-    <header class="topbar on-dark">
-      <div class="wrap topbar-inner">
-        <span class="wordmark">
-          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="1" y="1" width="10" height="10" rx="2.5" fill="currentColor"></rect>
-            <rect x="13" y="1" width="10" height="10" rx="2.5" fill="currentColor"></rect>
-            <rect x="1" y="13" width="10" height="10" rx="2.5" fill="currentColor"></rect>
-            <rect
-              x="14"
-              y="14"
-              width="8"
-              height="8"
-              rx="2"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            ></rect>
-          </svg>
-          Recap
-        </span>
-        <div class="header-actions">
-          <button type="button" class="btn-dark" id="sync-now">Sync now</button>
-          <button type="button" class="btn-dark" id="export-csv">Export CSV</button>
-          <a class="btn-dark" id="story" href="../story/story.html" hidden>Season story</a>
-          <a class="btn-primary" id="make-card" href="../card/card.html">Make recap card</a>
-        </div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recap</title>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="stats.css">
+<link rel="stylesheet" href="../shared/stages.css">
+<script type="module" src="stats.js"></script>
+</head>
+<body>
+<header class="topbar on-dark">
+  <div class="wrap topbar-inner">
+    <span class="wordmark">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2.5" fill="currentColor"></rect><rect x="13" y="1" width="10" height="10" rx="2.5" fill="currentColor"></rect><rect x="1" y="13" width="10" height="10" rx="2.5" fill="currentColor"></rect><rect x="14" y="14" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect></svg>
+      Recap
+    </span>
+    <div class="header-actions">
+      <button type="button" class="btn-dark" id="sync-now">Sync now</button>
+      <button type="button" class="btn-dark" id="export-csv">Export CSV</button>
+      <a class="btn-dark" id="story" href="../story/story.html" hidden>Season story</a>
+      <a class="btn-primary" id="make-card" href="../card/card.html">Make recap card</a>
+    </div>
+  </div>
+</header>
+<div id="banner-slot"></div>
+<main class="wrap page" id="main">
+  <h1 class="page-title" id="page-title">Your recap</h1>
+  <a id="sample-link" href="?sample=1">Preview a sample Top Cut season</a>
+  <button id="reset-sample" class="btn-secondary" hidden>Reset sample</button>
+  <section id="review" hidden>
+    <div class="review-head">
+      <div><strong id="review-title">Review your events</strong><p id="review-note"></p></div>
+      <button class="btn-secondary" id="manual-import">Manual import</button>
+      <button class="btn-primary" id="review-toggle" aria-controls="review-list">Review events</button>
+    </div>
+    <div id="review-list" hidden></div>
+  </section>
+  <div class="chips" id="type-chips" role="radiogroup" aria-label="Event type" hidden></div>
+  <section class="card progress" id="progress" aria-label="Sync progress" hidden>
+    <p class="progress-text" id="progress-text" aria-live="polite"></p>
+    <div class="progress-track" id="progress-bar" role="progressbar" aria-label="Sync progress" aria-valuemin="0"><div class="progress-fill" id="progress-fill"></div></div>
+  </section>
+  <div class="stack" id="skeleton" aria-hidden="true" hidden>
+    <div class="stats">
+      <div class="card tile"><div class="sk sk-stat"></div><div class="sk sk-label"></div></div>
+      <div class="card tile"><div class="sk sk-stat"></div><div class="sk sk-label"></div></div>
+      <div class="card tile"><div class="sk sk-stat"></div><div class="sk sk-label"></div></div>
+      <div class="card tile"><div class="sk sk-stat"></div><div class="sk sk-label"></div></div>
+      <div class="card tile"><div class="sk sk-stat"></div><div class="sk sk-label"></div></div>
+      <div class="card tile"><div class="sk sk-stat"></div><div class="sk sk-label"></div></div>
+    </div>
+    <div class="card">
+      <div class="sk-head"><div class="sk sk-title"></div></div>
+      <div class="sk-row"><div class="sk sk-date"></div><div class="sk sk-name"></div><div class="sk sk-rounds"></div></div>
+      <div class="sk-row"><div class="sk sk-date"></div><div class="sk sk-name"></div><div class="sk sk-rounds"></div></div>
+      <div class="sk-row"><div class="sk sk-date"></div><div class="sk sk-name"></div><div class="sk sk-rounds"></div></div>
+      <div class="sk-row"><div class="sk sk-date"></div><div class="sk sk-name"></div><div class="sk sk-rounds"></div></div>
+      <div class="sk-row"><div class="sk sk-date"></div><div class="sk sk-name"></div><div class="sk sk-rounds"></div></div>
+    </div>
+  </div>
+  <section class="card empty" id="empty" hidden>
+    <h2 class="empty-text" id="empty-text"></h2>
+  </section>
+  <div class="content" id="content" hidden>
+    <div class="summary card">
+      <div class="orbit-summary">
+        <canvas width="480" height="480" id="orbit" aria-hidden="true"></canvas>
+        <p class="stat stat-win" id="stat-rate"></p><p class="stat-label">Win rate</p>
       </div>
-    </header>
-    <div id="banner-slot"></div>
-    <main class="wrap page" id="main">
-      <h1 class="page-title" id="page-title">Your recap</h1>
-      <div class="chips" id="type-chips" role="radiogroup" aria-label="Event type" hidden></div>
-      <section class="card progress" id="progress" aria-label="Sync progress" hidden>
-        <p class="progress-text" id="progress-text" aria-live="polite"></p>
-        <div
-          class="progress-track"
-          id="progress-bar"
-          role="progressbar"
-          aria-label="Sync progress"
-          aria-valuemin="0"
-        >
-          <div class="progress-fill" id="progress-fill"></div>
-        </div>
+      <div class="totals">
+        <div><p class="stat-label">Record</p><p class="stat" id="stat-record"></p></div>
+        <div><p class="stat-label">Events</p><p class="stat" id="stat-events"></p></div>
+      </div>
+      <section id="finishes" aria-label="Tournament finishes"></section>
+      <section class="highlights" aria-labelledby="highlights-title">
+        <h2 id="highlights-title">Best results</h2>
+        <div id="stat-best"></div>
       </section>
-      <div class="stack" id="skeleton" aria-hidden="true" hidden>
-        <div class="stats">
-          <div class="card tile">
-            <div class="sk sk-stat"></div>
-            <div class="sk sk-label"></div>
-          </div>
-          <div class="card tile">
-            <div class="sk sk-stat"></div>
-            <div class="sk sk-label"></div>
-          </div>
-          <div class="card tile">
-            <div class="sk sk-stat"></div>
-            <div class="sk sk-label"></div>
-          </div>
-          <div class="card tile">
-            <div class="sk sk-stat"></div>
-            <div class="sk sk-label"></div>
-          </div>
-          <div class="card tile">
-            <div class="sk sk-stat"></div>
-            <div class="sk sk-label"></div>
-          </div>
-          <div class="card tile">
-            <div class="sk sk-stat"></div>
-            <div class="sk sk-label"></div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="sk-head"><div class="sk sk-title"></div></div>
-          <div class="sk-row">
-            <div class="sk sk-date"></div>
-            <div class="sk sk-name"></div>
-            <div class="sk sk-rounds"></div>
-          </div>
-          <div class="sk-row">
-            <div class="sk sk-date"></div>
-            <div class="sk sk-name"></div>
-            <div class="sk sk-rounds"></div>
-          </div>
-          <div class="sk-row">
-            <div class="sk sk-date"></div>
-            <div class="sk sk-name"></div>
-            <div class="sk sk-rounds"></div>
-          </div>
-          <div class="sk-row">
-            <div class="sk sk-date"></div>
-            <div class="sk sk-name"></div>
-            <div class="sk sk-rounds"></div>
-          </div>
-          <div class="sk-row">
-            <div class="sk sk-date"></div>
-            <div class="sk sk-name"></div>
-            <div class="sk sk-rounds"></div>
-          </div>
-        </div>
-      </div>
-      <section class="card empty" id="empty" hidden>
-        <h2 class="empty-text" id="empty-text"></h2>
-      </section>
-      <div class="content" id="content" hidden>
-        <div class="summary card">
-          <div class="orbit-summary">
-            <canvas width="480" height="480" id="orbit" aria-hidden="true"></canvas>
-            <p class="stat stat-win" id="stat-rate"></p>
-            <p class="stat-label">Win rate</p>
-          </div>
-          <div class="totals">
-            <div>
-              <p class="stat-label">Record</p>
-              <p class="stat" id="stat-record"></p>
-            </div>
-            <div>
-              <p class="stat-label">Events</p>
-              <p class="stat" id="stat-events"></p>
-            </div>
-          </div>
-          <section id="finishes" aria-label="Tournament finishes"></section>
-          <section class="highlights" aria-labelledby="highlights-title">
-            <h2 id="highlights-title">Best results</h2>
-            <div id="stat-best"></div>
-          </section>
-        </div>
-        <section class="card type-card" aria-labelledby="type-h">
-          <h2 class="section-title" id="type-h">Win rate by event type</h2>
-          <div class="bars" id="type-bars"></div>
-        </section>
-        <section class="card events" aria-labelledby="ev-h">
-          <h2 class="section-title events-title" id="ev-h">Events</h2>
-          <table class="events-table" aria-labelledby="ev-h">
-            <colgroup>
-              <col class="col-date" />
-              <col />
-              <col class="col-type" />
-              <col class="col-loc" />
-              <col class="col-rank" />
-              <col class="col-rec" />
-              <col class="col-rounds" />
-              <col class="col-actions" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th scope="col" data-sort-col="date" aria-sort="ascending">
-                  <button type="button" class="sort" data-sort="date">
-                    Date<svg
-                      class="sort-icon"
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 4v16"></path>
-                      <path d="M6 14l6 6 6-6"></path>
-                    </svg>
-                  </button>
-                </th>
-                <th scope="col">Event</th>
-                <th scope="col">Type</th>
-                <th scope="col">Location</th>
-                <th scope="col" class="align-end" data-sort-col="rank" aria-sort="none">
-                  <button type="button" class="sort" data-sort="rank">
-                    Rank<svg
-                      class="sort-icon"
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 4v16"></path>
-                      <path d="M6 14l6 6 6-6"></path>
-                    </svg>
-                  </button>
-                </th>
-                <th scope="col" class="align-end" data-sort-col="record" aria-sort="none">
-                  <button type="button" class="sort" data-sort="record">
-                    Record<svg
-                      class="sort-icon"
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 4v16"></path>
-                      <path d="M6 14l6 6 6-6"></path>
-                    </svg>
-                  </button>
-                </th>
-                <th scope="col">Rounds</th>
-                <th scope="col"><span class="visually-hidden">Actions</span></th>
-              </tr>
-            </thead>
-            <tbody id="rows-wide"></tbody>
-          </table>
-          <ol class="events-list" id="rows-narrow" aria-labelledby="ev-h"></ol>
-        </section>
-      </div>
-      <details id="absent-list" class="card" hidden>
-        <summary id="absent-title"></summary>
-        <div id="absent-rows"></div>
-      </details>
-    </main>
-    <footer class="wrap footer">
-      <div class="footer-inner">
-        <p class="footer-note">Not affiliated with Bandai.</p>
-      </div>
-    </footer>
-    <div popover id="event-actions" class="card"></div>
-    <dialog id="drop" class="card" aria-labelledby="drop-title" aria-describedby="drop-event">
-      <h2 id="drop-title"></h2>
-      <p id="drop-event"></p>
-      <fieldset>
-        <legend>What was the last round you played?</legend>
-        <div id="drop-rounds"></div>
-      </fieldset>
-      <div aria-live="polite">
-        <p id="drop-summary"></p>
-        <table>
-          <thead>
-            <tr>
-              <td></td>
-              <th scope="col">Original</th>
-              <th scope="col">Adjusted</th>
-            </tr>
-          </thead>
-          <tbody id="drop-preview" class="num"></tbody>
-        </table>
-        <p id="drop-error" role="alert"></p>
-      </div>
-      <footer>
-        <label class="absence"
-          ><input type="radio" name="last-round" id="absent-toggle" /> Did not attend</label
-        >
-        <button type="button" class="btn-secondary" id="drop-cancel">Cancel</button>
-        <button type="button" class="btn-primary" id="drop-save">Save drop</button>
-      </footer>
-    </dialog>
-  </body>
+    </div>
+    <section id="stages" hidden aria-labelledby="stage-title">
+      <h2 class="section-title" id="stage-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h16"/></svg>Swiss vs. Top Cut</h2>
+      <p id="stage-caption"></p>
+      <div id="stage-values"></div>
+    </section>
+    <section class="card type-card" aria-labelledby="type-h">
+      <h2 class="section-title" id="type-h"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M7 5h12v12"/></svg>Win rate by event type</h2>
+      <div class="bars" id="type-bars"></div>
+    </section>
+    <section class="card events" aria-labelledby="ev-h">
+      <h2 class="section-title events-title" id="ev-h"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h1M4 12h1M4 19h1M10 5h10M10 12h10M10 19h10"/></svg>Events</h2>
+      <table class="events-table" aria-labelledby="ev-h">
+        <colgroup><col class="col-date"><col><col class="col-type"><col class="col-loc"><col class="col-rank"><col class="col-rec"><col class="col-rounds"><col class="col-actions"></colgroup>
+        <thead>
+          <tr>
+            <th scope="col" data-sort-col="date" aria-sort="ascending"><button type="button" class="sort" data-sort="date">Date<svg class="sort-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"></path><path d="M6 14l6 6 6-6"></path></svg></button></th>
+            <th scope="col">Event</th>
+            <th scope="col">Type</th>
+            <th scope="col">Location</th>
+            <th scope="col" class="align-end" data-sort-col="rank" aria-sort="none"><button type="button" class="sort" data-sort="rank">Rank<svg class="sort-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"></path><path d="M6 14l6 6 6-6"></path></svg></button></th>
+            <th scope="col" class="align-end" data-sort-col="record" aria-sort="none"><button type="button" class="sort" data-sort="record">Record<svg class="sort-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"></path><path d="M6 14l6 6 6-6"></path></svg></button></th>
+            <th scope="col">Rounds</th><th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows-wide"></tbody>
+      </table>
+      <ol class="events-list" id="rows-narrow" aria-labelledby="ev-h"></ol>
+    </section>
+  </div>
+  <details id="absent-list" class="card" hidden>
+    <summary id="absent-title"></summary>
+    <div id="absent-rows"></div>
+  </details>
+</main>
+<footer class="wrap footer">
+  <div class="footer-inner">
+    <p class="footer-note">Not affiliated with Bandai.</p>
+  </div>
+</footer>
+<div popover id="event-actions" class="card"></div>
+<dialog id="drop" class="card" aria-labelledby="drop-title" aria-describedby="drop-event">
+  <h2 id="drop-title"></h2>
+  <p id="drop-event"></p>
+  <div class="attendance-options" role="radiogroup" aria-label="Attendance">
+    <label><input type="radio" name="attendance" id="full-toggle">Played through</label>
+    <label><input type="radio" name="attendance" id="dropped-toggle">Dropped</label>
+    <label><input type="radio" name="attendance" id="absent-toggle">Did not attend</label>
+  </div>
+  <p id="cut-note">Reset Top Cut to TCG+ before recording a drop.</p>
+  <fieldset>
+    <legend>What was the last round you played?</legend>
+    <div id="drop-rounds"></div>
+  </fieldset>
+  <div aria-live="polite">
+    <p id="drop-summary"></p>
+    <table>
+      <thead><tr><td></td><th scope="col">Original</th><th scope="col">Adjusted</th></tr></thead>
+      <tbody id="drop-preview" class="num"></tbody>
+    </table>
+    <p id="drop-error" role="alert"></p>
+  </div>
+  <footer>
+    <button type="button" class="btn-secondary" id="drop-cancel">Cancel</button>
+    <button type="button" class="btn-primary" id="drop-save">Save drop</button>
+  </footer>
+</dialog>
+<dialog id="cut" class="card" aria-labelledby="cut-title">
+  <h2 id="cut-title">Edit Top Cut</h2>
+  <p id="cut-event"></p>
+  <div class="cut-field"><span id="swiss-label">Last Swiss round</span><select id="cut-swiss" aria-labelledby="swiss-label"></select></div>
+  <small>Top Cut replaces any imported rounds after Swiss.</small>
+  <div id="cut-rounds"></div>
+  <small>Enter your game score first. Each round counts as one match.</small>
+  <div class="cut-field"><span id="place-label">Final place (optional)</span><input id="cut-place" aria-labelledby="place-label" type="number" min="1"></div>
+  <p id="cut-summary" aria-live="polite"></p>
+  <footer>
+    <button class="btn-secondary" id="cut-reset">Reset to TCG+</button>
+    <button class="btn-secondary" id="cut-cancel">Cancel</button>
+    <button class="btn-primary" id="cut-save">Confirm finish</button>
+  </footer>
+</dialog>
+<dialog id="import-dialog" class="card" aria-labelledby="import-title">
+  <h2 id="import-title">Import a missing event</h2>
+  <p>Open the tournament in My Events on TCG+ and paste its link below. Only results from your own account can be added.</p>
+  <form id="import-form">
+    <label for="import-link">TCG+ event link</label>
+    <input id="import-link" type="url" required placeholder="https://www.bandai-tcg-plus.com/my_event/..." autocomplete="off">
+    <p id="import-status" role="status"></p>
+    <div id="import-options" hidden>
+      <label for="import-type">Tournament type</label>
+      <select id="import-type"></select>
+    </div>
+    <footer><button type="button" class="btn-secondary" id="import-cancel">Cancel</button>
+    <button class="btn-primary" id="import-submit">Preview event</button></footer>
+  </form>
+</dialog>
+</body>
 </html>

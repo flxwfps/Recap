@@ -214,7 +214,7 @@ function mountFailed() {
 function resultItem(event) {
   const meta = [
     formatDate(event.date),
-    event.original ? 'DNF' : event.rank ? ordinal(event.rank) : null,
+    event.original ? 'DNF' : event.finish || (event.rank ? ordinal(event.rank) : null),
     formatRecord(tally([event]))
   ]
     .filter(Boolean)
@@ -274,6 +274,7 @@ function mountIdle() {
   const blocks = events.length
     ? [
         newResults(events),
+        recap.sync?.lastSuccessAt && el('p', { className: 'note', text: 'Review results or import a missing tournament in My Stats.' }),
         statTiles(events, year),
         finishSummary(events),
         el('div', { className: 'stack' }, [
@@ -292,6 +293,7 @@ function mountIdle() {
         ]
       : [
           el('p', { className: 'note', text: `No eligible tournament results in ${year} yet.` }),
+          actionButton('btn-secondary', 'Open my stats', 'open-stats', () => send('openStats')),
           syncNow
         ];
   return {

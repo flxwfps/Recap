@@ -4,9 +4,21 @@
 
 Recap turns your Bandai TCG+ history into a season map, a breakdown of your results, and a card you can share. It runs in desktop Chrome and Firefox. You only need your existing TCG+ account.
 
+**New in 1.1** · Add Top Cut scores, import missing events and review your season before sharing. [Full changelog](CHANGELOG.md)
+
+## Already have Recap?
+
+**[Update to 1.1 in three steps](UPDATE.md)**
+
+1. [Download the update](https://github.com/flxwfps/Recap/archive/refs/heads/main.zip) and unzip it.
+2. Copy the files **inside** the new folder into your existing Recap folder. Choose **Replace** when asked.
+3. Click **Reload** beside Recap in [Chrome](UPDATE.md#chrome) or [Firefox](UPDATE.md#firefox).
+
+**Keep your original folder and extension installed** so your saved edits stay available. [Need help finding that folder?](UPDATE.md#find-your-folder)
+
 ## Install Recap
 
-**[Download v1.0.0](https://github.com/flxwfps/Recap/archive/refs/tags/v1.0.0.zip)** · **[Chrome](#install-in-chrome)** · **[Firefox](#install-in-firefox)** · [See screenshots](#explore-your-season)
+**[Download Recap](https://github.com/flxwfps/Recap/archive/refs/heads/main.zip)** · **[Chrome](#install-in-chrome)** · **[Firefox](#install-in-firefox)** · [See screenshots](#explore-your-season)
 
 > [!IMPORTANT]
 > **Recap can sync automatically when you visit TCG+ while signed in.** It reads your display name and uses your existing sign-in token to request results from Bandai. Results stay in your browser profile after sign-out. Use a separate profile for each player. [Read the privacy policy](PRIVACY.md).
@@ -48,11 +60,31 @@ Open or refresh [Bandai TCG+](https://www.bandai-tcg-plus.com/), sign in, and op
 
 ![Season story showing 18 tournaments across nine cities in Canada and the United States](docs/story.png)
 
+## Check your results
+
+After syncing, open **My Stats → Review events**. Recap puts new tournaments, possible Top Cuts and events ending in consecutive losses first. You decide what needs correcting.
+
+- **Dropped early?** Choose **Edit result → Dropped** and select the last round you played. That round counts. Later rounds are excluded. Choose **Played through** to undo a drop.
+- **Didn't attend?** Choose **Edit result → Did not attend → Exclude event**. Restore it from **Did not attend** at the bottom of My Stats.
+- **Missing a tournament?** Copy the event link from **My Events** on TCG+. In **My Stats**, choose **Manual import**, paste the link and select **Preview event**. Check the record and tournament type before choosing **Add event**. This works for current-year One Piece events listed on your account with recorded rounds, including tournaments missed by automatic filters.
+
+### Record a Top Cut
+
+If TCG+ lists you in the top 32 at a Regional or Championship Finals (Nationals), choose **Top Cut** under the event name. Select the last Swiss round and enter each best-of-three score from your perspective. A win opens the next round. A loss sets your finishing bracket. The editor assumes single elimination from Top 32 without playoff byes.
+
+For example, a 10–0 Swiss run followed by a 1–2 loss in the Round of 32 gives you **10–1 overall and a Top 32 finish**. Recap replaces any rounds already imported after Swiss. If you know your exact place, enter it for My Stats. The card shows the bracket. Choose **Edit Top Cut → Reset to TCG+** to undo.
+
+![A sample 10–0 Swiss run and a Round of 32 loss](docs/top-cut.png)
+
+My Stats and Season Story compare the same events with confirmed Top Cuts. If you have none, try **Preview a sample Top Cut season**. You can change scores, try drops and see the story update. **Reset sample** restores the examples. Your own results stay separate.
+
+![Sample comparison of Swiss and Top Cut records and win rates](docs/stages.png)
+
 ## Which events count?
 
 Recap covers the current calendar year of English-language One Piece Card Game events with at least one round played.
 
-| Included | Excluded |
+| Included automatically | Excluded from automatic sync |
 | --- | --- |
 | Regionals, Treasure Cups, Extra Grand Battles (including Extra Regulation), Championship Finals, Last Chance Qualifiers, Flame-Flame Fruit Coliseum | Locals, release events, store championships, store-level cups and battles, pre-regionals, online events and other side events |
 
@@ -60,13 +92,9 @@ Byes appear in your round history and do not affect your record or win rate. An 
 
 ## Common questions
 
-**I dropped early. How do I correct my record?**
+**Will my edits survive an update?**
 
-In **My stats**, open the event’s **•••** menu, choose **Mark as dropped**, and select the last round you played. That round counts. Later rounds are excluded. Selecting the final round changes only your placement to DNF. CSV exports include both original and adjusted results.
-
-**I registered but didn’t attend. Can I hide the event?**
-
-Choose **Mark as dropped → Did not attend → Exclude event**. You can restore it under **Did not attend** at the bottom of My stats.
+Keep the same installation and browser profile. Recap saves corrections by display name, year and event ID. For Chrome, replace the files in the existing folder and click **Reload**. Removing the extension or clearing its storage can erase edits. CSV exports include original and adjusted results but cannot restore settings.
 
 **Can I use my own image?**
 

@@ -1,4 +1,6 @@
 import { ext } from './shared/extension.js';
+import { lookupTournament } from './lib/import.js';
+import { TYPE_LABEL } from './lib/stats.js';
 import { runSync } from './lib/sync.js';
 import { getRecap, setRecap, getSession, setSession, archiveRecap, hasRecapData } from './lib/store.js';
 
@@ -14,11 +16,7 @@ function isRecent(iso) {
 }
 
 function fromExtensionPage(sender) {
-  return (
-    sender.id === ext().runtime.id &&
-    typeof sender.url === 'string' &&
-    sender.url.startsWith(ext().runtime.getURL(''))
-  );
+  return sender.id === ext().runtime.id && typeof sender.url === 'string' && sender.url.startsWith(ext().runtime.getURL(''));
 }
 
 function fromTcgplus(sender) {
@@ -68,9 +66,7 @@ async function startSync() {
     await setRecap(result);
     return { ok: true, state: result.sync.state };
   } catch {
-    await setRecap({
-      sync: { state: 'failed', error: { kind: 'unknown', at: new Date().toISOString() } }
-    }).catch(() => {});
+    await setRecap({ sync: { state: 'failed', error: { kind: 'unknown', at: new Date().toISOString() } } }).catch(() => {});
     return { ok: false, reason: 'unknown' };
   } finally {
     running = null;
@@ -78,15 +74,20 @@ async function startSync() {
 }
 
 async function onSession(message) {
-  const session = {
-    token: textOrNull(message.token),
-    userName: textOrNull(message.userName),
-    seenAt: new Date().toISOString()
-  };
+  const session = { token: textOrNull(message.token), userName: textOrNull(message.userName), seenAt: new Date().toISOString() };
   await setSession(session);
   if (!session.token) return { ok: true };
   const recap = await getRecap();
   if (session.userName && session.userName !== recap.playerName && !running) {
+    if (recap.playerName && hasRecapData(recap)) {
+      await ext().storage.local.set({ ['account:' + JSON.stringify([recap.playerName, recap.year])]: recap });
+      const key = 'account:' + JSON.stringify([session.userName, new Date().getFullYear()]);
+      const saved = (await ext().storage.local.get(key))[key];
+      await setRecap({ playerName: session.userName, events: saved?.events ?? [], year: new Date().getFullYear(), syncedAt: null,
+        sync: { state: 'idle', lastSuccessAt: null, keptCount: 0, error: null } });
+      startSync();
+      return { ok: true, syncing: true };
+    }
     await setRecap({ playerName: session.userName });
   }
   if (running) return { ok: true };
@@ -111,10 +112,50 @@ async function onManualSync() {
   return { ok: true };
 }
 
+async function importTournament(message) {
+  if (running) return { ok: false, reason: 'running' };
+  const controller = new AbortController();
+  running = controller;
+  try {
+    const session = await getSession();
+    if (!session?.token) return { ok: false, reason: 'signed_out' };
+    const recap = await getRecap();
+    if (session.userName && recap.playerName && session.userName !== recap.playerName)
+      return { ok: false, reason: 'account' };
+    if (recap.year !== new Date().getFullYear()) return { ok: false, reason: 'year' };
+    if (recap.events.some(e => String(e.id) === message.id)) return { ok: false, reason: 'duplicate' };
+    if (message.type === 'previewTournament') {
+      const result = await lookupTournament(session.token, message.id, recap.year, controller.signal);
+      if (!result.ok) return result;
+      await ext().storage.session.set({ tournamentPreview: {
+        event: result.event, player: session.userName, seen: session.seenAt
+      } });
+      return result;
+    }
+    const { tournamentPreview: preview } = await ext().storage.session.get('tournamentPreview');
+    if (!preview || String(preview.event.id) !== message.id || preview.player !== session.userName ||
+        preview.seen !== session.seenAt || !Object.hasOwn(TYPE_LABEL, message.format))
+      return { ok: false, reason: 'expired' };
+    const event = { ...preview.event, type: message.format, manual: true, isNew: true };
+    const events = [...recap.events, event].sort((a,b) => a.date.localeCompare(b.date));
+    const name = session.userName ?? recap.playerName;
+    await setRecap({ events, playerName: name, sync: { keptCount: events.length } });
+    await ext().storage.session.set({ tournamentPreview: null });
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, reason: error.kind ?? 'error' };
+  } finally {
+    running = null;
+  }
+}
+
 async function handle(message, sender) {
   if (message?.type === 'tcgplusSession' && fromTcgplus(sender)) return onSession(message);
   if (!fromExtensionPage(sender)) return { ok: false, reason: 'ignored' };
   switch (message?.type) {
+    case 'previewTournament':
+    case 'importTournament':
+      return importTournament(message);
     case 'sync':
       return onManualSync();
     case 'stop':
@@ -137,9 +178,7 @@ ext().runtime.onMessage.addListener((message, sender, sendResponse) => {
 getRecap()
   .then((recap) => {
     if (recap.sync.state === 'syncing' && !running) {
-      return setRecap({
-        sync: { state: 'failed', error: { kind: 'unknown', at: new Date().toISOString() } }
-      });
+      return setRecap({ sync: { state: 'failed', error: { kind: 'unknown', at: new Date().toISOString() } } });
     }
   })
   .catch(() => {});

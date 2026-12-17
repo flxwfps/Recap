@@ -133,3 +133,15 @@ export function shortName(name, city) {
   const base = deduped.join(' ') || name;
   return city ? `${base}, ${city}` : base;
 }
+
+// Compare the same events in both stages. Imported ranks alone cannot
+// establish where Swiss ended or whether a playoff was played.
+export function stageStats(events) {
+  const confirmed = events.filter(e => e.cut);
+  if (!confirmed.length) return null;
+  return {
+    count: confirmed.length,
+    swiss: tally(confirmed.map(e => ({ rounds: e.rounds.slice(0, e.cut.swiss) }))),
+    cut: tally(confirmed.map(e => ({ rounds: e.rounds.slice(e.cut.swiss) })))
+  };
+}

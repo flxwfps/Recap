@@ -36,9 +36,7 @@ function pacer(delayMs, signal) {
 }
 
 function byDate(a, b) {
-  return (
-    a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id), 'en', { numeric: true })
-  );
+  return a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id), 'en', { numeric: true });
 }
 
 function isObject(value) {
@@ -52,9 +50,7 @@ function uniqueById(items) {
 function newnessCheck(previous, year) {
   if (!previous?.sync?.lastSuccessAt || previous.year !== year) return () => false;
   const previousWasComplete = previous.syncedAt === previous.sync.lastSuccessAt;
-  const known = new Set(
-    (previous.events ?? []).filter((e) => previousWasComplete || !e.isNew).map((e) => e.id)
-  );
+  const known = new Set((previous.events ?? []).filter((e) => previousWasComplete || !e.isNew).map((e) => e.id));
   return (id) => !known.has(id);
 }
 
@@ -69,12 +65,10 @@ export async function runSync({
   playerName,
   now = () => new Date()
 }) {
-  const sameYear = previous?.year === year;
-  const previousEvents = sameYear ? (previous.events ?? []) : [];
-  const reusable = new Map(
-    previousEvents.filter((e) => e.rank != null && e.rounds?.length > 0).map((e) => [e.id, e])
-  );
-  const isNew = newnessCheck(previous, year);
+  const sameYear = previous?.year === year && (!playerName || !previous.playerName || previous.playerName === playerName);
+  const previousEvents = sameYear ? previous.events ?? [] : [];
+  const reusable = new Map(previousEvents.filter((e) => (e.manual || e.rank != null) && e.rounds?.length > 0).map((e) => [String(e.id), e]));
+  const isNew = newnessCheck(sameYear ? previous : null, year);
   const pace = pacer(delayMs, signal);
   const played = [];
   const processed = new Set();
@@ -116,12 +110,7 @@ export async function runSync({
     const merged = mayReplaceStored && processed.size > 0 ? mergedRecap(at) : null;
     const partial = merged?.events.length > 0 ? merged : storedRecap();
     const kind = error?.kind ?? 'unknown';
-    const state =
-      outcome === 'stopped'
-        ? 'idle'
-        : kind === 'signed_out' && processed.size === 0
-          ? 'signed_out'
-          : 'failed';
+    const state = outcome === 'stopped' ? 'idle' : kind === 'signed_out' && processed.size === 0 ? 'signed_out' : 'failed';
     return {
       ...base,
       ...partial,
@@ -137,16 +126,21 @@ export async function runSync({
 
   try {
     const listed = await listMyEvents(token, { fetchImpl, signal, beforeRequest: pace });
-    candidates = uniqueById(
-      listed
-        .filter(isObject)
-        .map((e) => recapCandidate(e, year))
-        .filter(Boolean)
-    ).sort(byDate);
+    const imports = new Map(previousEvents.filter(e => e.manual && (!playerName || playerName === previous.playerName))
+      .map(e => [String(e.id), e]));
+    const current = listed.filter(isObject).map(e => {
+      const manual = imports.get(String(e.id));
+      if (!manual) return recapCandidate(e, year);
+      imports.delete(String(e.id));
+      const candidate = recapCandidate(e, year, manual.type);
+      return candidate && { ...candidate, manual: true };
+    }).filter(Boolean);
+    // A manually confirmed event may disappear from the regular listing.
+    candidates = uniqueById([...current, ...imports.values()]).sort(byDate);
     report();
     for (const candidate of candidates) {
       if (signal?.aborted) throw stopReason(signal);
-      let history = reusable.get(candidate.id);
+      let history = reusable.get(String(candidate.id));
       if (!history) {
         await pace();
         history = await getHistory(token, candidate.id, { fetchImpl, signal });

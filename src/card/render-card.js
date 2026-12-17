@@ -83,11 +83,11 @@ function cardModel({ playerName, year, events }) {
         city: result.event.city,
         type: result.event.type,
         record: result.record,
-        rank: result.event.original
+        rank: result.event.finish ?? (result.event.original
           ? 'DNF'
           : result.event.rank == null
             ? ''
-            : ordinal(result.event.rank),
+            : ordinal(result.event.rank)),
         name: shortName(result.event.name, result.event.city)
       }))
   };

@@ -16,7 +16,9 @@ Your data stays in your browser. Recap has no server, no account, no analytics a
 - **Token and display name**: in `storage.session`, which lives in memory and is cleared when you close the browser. The token is never written to disk by Recap, never logged, and never sent anywhere except api.bandai-tcg-plus.com.
 - **Your recap**: in `storage.local` on your computer. For each counted event: its id, date, name, type, city, region, country, organizer, your final rank, and one letter per round (win, loss, draw or bye). Also your display name and when you last synced. When a new year starts, the previous year's recap is kept alongside it, unchanged.
 - **Drop and attendance adjustments** are stored separately in `storage.local` by display name, year and event ID. Recap saves whether you attended and the last round you selected until you remove the drop or clear extension data. Adjustments stay on this device.
-- **Not kept**: opponent names, opponent membership numbers, your membership number, your password, or anything about events that do not count towards the recap. Opponent details in TCG+ responses are discarded as soon as each response is read.
+- **Manual imports.** Recap extracts the event ID from a pasted TCG+ link. It temporarily stores a preview of your results in session storage. Confirmed imports become part of your local recap. Switching accounts can leave the previous player's recap saved locally.
+- **Top Cut and review.** Your last Swiss round, playoff scores and optional placement stay in local extension storage. Recap remembers the last reviewed sync locally. Sample edits use separate tab session storage.
+- **Not kept**: opponent names, opponent membership numbers, your membership number, your password, or your pasted event link. Opponent details in TCG+ responses are discarded as soon as each response is read.
 
 ## What Recap sends
 

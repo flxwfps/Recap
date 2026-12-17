@@ -50,8 +50,7 @@ export function eventName(event) {
   return title ? `${series} ${title}` : series;
 }
 
-const STREET_PREFIX =
-  /^\d+[\w\s.'-]*?\b(?:Rd|Road|St|Street|Ave|Avenue|Blvd|Boulevard|Dr|Drive|Way|Pkwy|Parkway|Ln|Lane|Hwy|Highway|Ct|Court|Pl|Place)\.?,?\s+/i;
+const STREET_PREFIX = /^\d+[\w\s.'-]*?\b(?:Rd|Road|St|Street|Ave|Avenue|Blvd|Boulevard|Dr|Drive|Way|Pkwy|Parkway|Ln|Lane|Hwy|Highway|Ct|Court|Pl|Place)\.?,?\s+/i;
 
 export function cityOf(cityCode) {
   if (typeof cityCode !== 'string') return null;
@@ -65,8 +64,9 @@ function regionOf(prefCode) {
   return (dash >= 0 ? prefCode.slice(dash + 1) : prefCode) || null;
 }
 
-export function recapCandidate(event, year) {
-  const type = classifyEvent(event);
+export function recapCandidate(event, year, importedType = null) {
+  if (String(event.game_title_id) !== ONE_PIECE_GAME_ID || isCanceled(event)) return null;
+  const type = importedType || classifyEvent(event);
   const date = eventDate(event);
   if (!type || !date || Number(date.slice(0, 4)) !== year) return null;
   return {
