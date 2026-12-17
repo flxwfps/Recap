@@ -1,6 +1,5 @@
 import { animateRing } from '../shared/ring.js';
-import { sampleMode, sampleSeason, stagePanel } from '../shared/stages.js';
-import { stageStats } from '../lib/stats.js';
+import { sampleMode, sampleSeason } from '../shared/stages.js';
 import { getResults, onResultsChange } from '../lib/drops.js';
 import { ordinal, TYPE_LABEL, winRate, formatPct, formatRecord } from '../lib/stats.js';
 import { season } from './model.js';
@@ -79,7 +78,6 @@ function results(best) {
 
 function chapters(events) {
   const d=season(events);
-  const split = stageStats(events);
   const {cities,countries,strongest,total,best}=d;
   const pages=[];
   if (cities.length) {
@@ -93,15 +91,9 @@ function chapters(events) {
   if (d.rounds.length) {
     const copy=strongest ? 'You won '+strongest.wins+' of '+strongest.games+' games in round '+strongest.number+'. Only rounds played at least three times qualify.' : 'Each bar shows your win rate in the games you played that round.';
     pages.push({tag:'Round by round',first:strongest?'Round '+strongest.number:'Your rounds',second:strongest?'stood out.':'in detail.',
-      copy:copy+(split ? " Confirmed playoff matches are excluded." : ""),art:()=>bars(d),accent:true});
+      copy,art:()=>bars(d),accent:true});
   }
 
-  if (split) {
-    pages.push({tag:'Swiss vs. Top Cut',first:num(split.count,'Top Cut')+'.',
-      second:num(split.cut.w,'playoff win')+'.',
-      copy:'Your records and win rates at events with confirmed Top Cut results. Each playoff match counts once.',
-      art:()=>stagePanel(split),accent:true});
-  }
   if (best.length) {
     const lead=best[0].event;
     pages.push({tag:'Best results',first:lead.finish?lead.finish:lead.rank?ordinal(lead.rank)+' place':'Your best',second:lead.rank?'in '+(lead.city || 'the standings')+'.':'records.',

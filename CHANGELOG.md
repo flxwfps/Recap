@@ -8,7 +8,7 @@
 
 - Record best-of-three scores from the Round of 32 through the final at Regionals and Nationals. Each match counts once. Recap replaces imported playoff rounds so losses do not count twice.
 - Show the finishing bracket on the recap card. Add an exact placement in My Stats if you know it.
-- Compare Swiss and Top Cut records and win rates in My Stats and Season Story. Both use the same events with confirmed playoff results.
+- Compare Swiss and Top Cut in My Stats. The breakdown appears only in My Stats.
 
 ### Event history
 

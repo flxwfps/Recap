@@ -76,7 +76,7 @@ For example, a 10–0 Swiss run followed by a 1–2 loss in the Round of 32 give
 
 ![A sample 10–0 Swiss run and a Round of 32 loss](docs/top-cut.png)
 
-My Stats and Season Story compare the same events with confirmed Top Cuts. If you have none, try **Preview a sample Top Cut season**. You can change scores, try drops and see the story update. **Reset sample** restores the examples. Your own results stay separate.
+My Stats compares Swiss and Top Cut at confirmed events. The breakdown appears only in My Stats. If you have none, try **Preview a sample Top Cut season**. You can change scores, try drops and see the story update. **Reset sample** restores the examples. Your own results stay separate.
 
 ![Sample comparison of Swiss and Top Cut records and win rates](docs/stages.png)
 
