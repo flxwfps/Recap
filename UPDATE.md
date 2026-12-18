@@ -22,6 +22,8 @@ Open the folder you used when you first installed Recap in a second window. It m
 - **Chrome** — Paste `chrome://extensions` into the address bar. Turn on **Developer mode**, find **Recap**, click **Details** and look for **Loaded from**.
 - **Firefox** — Paste `about:debugging#/runtime/this-firefox` into the address bar. Find **Recap** and look for the location of the temporary extension. If it is no longer listed, use the folder where you last selected **manifest.json**.
 
+**Firefox only** — In the new download, copy `firefox/manifest.json` over the top-level `manifest.json` beside `src` and `icons`. Keep Chrome and Firefox in separate folders. Chrome uses the top-level file as downloaded.
+
 In the **new** folder, select everything and copy it. Paste it into the **old** folder where you see the old **manifest.json**. Choose **Replace** for matching files and **Merge** for folders if asked.
 
 **Quick check** — You should see **CHANGELOG.md** beside **manifest.json** in the old folder. If you see a new folder called **Recap-main** inside the old folder, open it and copy its contents up one level.
