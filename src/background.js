@@ -79,6 +79,11 @@ async function onSession(message) {
     const id = message.membership.toUpperCase().replace(/[ -]/g, '');
     if (/^[A-Z0-9]{4,32}$/.test(id)) session.membership = id;
   }
+  if (session.token && session.userName && !session.membership) {
+    const previous = await getSession();
+    if (previous?.token === session.token && previous.userName === session.userName && previous.membership)
+      session.membership = previous.membership;
+  }
   await setSession(session);
   if (!session.token) return { ok: true };
   const recap = await getRecap();

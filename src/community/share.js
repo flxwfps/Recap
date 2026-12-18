@@ -56,7 +56,7 @@ function preview(){
     const tr=document.createElement('tr');
     const label=e.type.replaceAll('_',' ').replace(/\b[a-z]/g,c=>c.toUpperCase());
     const values=[e.date.slice(5).replace('-','/'),label,[e.wins,e.losses,e.draws].join('–'),
-      e.rank==null?'—':'#'+e.rank,e.cutWins==null?'—':e.cutWins+'–'+e.cutLosses];
+      e.rank==null?'—':'#'+e.rank];
     values.forEach((value,i)=>{
       const td=document.createElement('td');
       td.textContent=value;
@@ -88,7 +88,7 @@ async function refresh(){
   const session=await getSession();
   let id='';
   if(session?.token && session.userName===next.displayName){
-    const history=await ownMembership(session.token,next.events[0].id,{signal:AbortSignal.timeout(5000)}).catch(()=>'');
+    const history=session.membership || await ownMembership(session.token,next.events[0].id,{signal:AbortSignal.timeout(5000)}).catch(()=>'');
     id=history || session.membership || '';
   }
   if(!id){
@@ -97,7 +97,7 @@ async function refresh(){
   }
   if(current!==generation || busy)return;
   membership=/^[A-Z0-9]{4,32}$/.test(id)?id:'';
-  $('identity').textContent=membership?'TCG+ #'+membership:'No membership number found. Refresh TCG+ while signed in, then reopen sharing.';
+  $('identity').textContent=membership?'TCG+ #'+membership:'Open Others in TCG+ while signed in. Your number will appear here automatically.';
   $('connect').hidden=!!membership;
   preview();
 }
