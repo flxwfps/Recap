@@ -424,17 +424,3 @@ th[aria-sort="ascending"] .sort-icon { transform: rotate(180deg); }
 #import-dialog input, #import-dialog select { width:100%; margin-top:8px; border-radius:10px; padding:12px; background:#151515; border:1px solid #666; color:inherit; font:inherit; }
 #import-dialog footer { justify-content:flex-end; margin-top:20px; }
 #import-status { overflow-wrap:anywhere; }
-
-.edit-mode { gap: 8px; }
-.edit-mode::after {
-  content: "";
-  width: 30px;
-  height: 18px;
-  border-radius: 12px;
-  background: radial-gradient(circle at 9px center, white 6px, transparent 7px) #646871;
-}
-.edit-mode[aria-checked="true"]::after {
-  background: radial-gradient(circle at 21px center, #101010 6px, transparent 7px) var(--ink);
-}
-body:not(.editing) .events :is(.event-tools, .actions, .more),
-body:not(.editing) #content #review { display: none; }
