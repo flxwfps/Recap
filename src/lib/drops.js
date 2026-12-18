@@ -39,10 +39,11 @@ export async function setAbsent(recap, event, absent) {
   await storeEdit(recap, event, ABSENT, absent ? true : null);
 }
 
+// A qualifying placement only opens the editor; saved cut results establish playoffs.
 export function canCut(event) {
   const { rank, type } = event.imported ?? event;
   return ['regional', 'championship_finals'].includes(type) &&
-    Number.isInteger(rank) && rank >= 1 && rank <= 32;
+    Number.isInteger(rank) && rank >= 1 && rank <= 64;
 }
 
 // A saved match-only result can be reopened without inventing game scores.
