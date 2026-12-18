@@ -21,10 +21,7 @@
   },
   "background": {
     "service_worker": "src/background.js",
-    "type": "module",
-    "scripts": [
-      "src/background.js"
-    ]
+    "type": "module"
   },
   "content_scripts": [
     {
@@ -40,21 +37,11 @@
   "permissions": [
     "storage"
   ],
-  "optional_host_permissions": ["https://recap.laughtale.ca/*"],
+  "optional_host_permissions": [
+    "https://recap.laughtale.ca/*"
+  ],
   "host_permissions": [
     "https://api.bandai-tcg-plus.com/*"
   ],
-  "minimum_chrome_version": "121",
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "recap@flxwfps.github.io",
-      "strict_min_version": "140.0",
-      "data_collection_permissions": {
-        "required": [
-          "authenticationInfo",
-          "websiteContent"
-        ]
-      }
-    }
-  }
+  "minimum_chrome_version": "121"
 }
