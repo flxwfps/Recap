@@ -413,7 +413,7 @@ th[aria-sort="ascending"] .sort-icon { transform: rotate(180deg); }
 #stages p { color:var(--muted); font-size:14px; margin:6px 0 22px; }
 @media(min-width:760px) { #stages .stage-panel { grid-template-columns:1fr 1fr; gap:48px; } }
 #review, #import-dialog { padding:20px 24px; background:#262626; border:1px solid #404040; border-radius:20px; color:var(--ink); }
-#review { margin-bottom:20px; }
+#review { padding: 12px 20px; }
 .review-head, .review-item, #import-dialog footer { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
 .review-head > div, .review-item > div:first-child { margin-right:auto; }
 .review-item { padding:14px 0; border-top:1px solid #444; }

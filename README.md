@@ -64,7 +64,7 @@ Open or refresh [Bandai TCG+](https://www.bandai-tcg-plus.com/), sign in, and op
 
 ## Check your results
 
-After syncing, open **My Stats → Review events**. Recap puts new tournaments, possible Top Cuts and events ending in consecutive losses first. You decide what needs correcting.
+After syncing, open **My Stats**. You can edit results directly in the Events table.
 
 - **Dropped early?** Choose **Edit result → Dropped** and select the last round you played. That round counts. Later rounds are excluded. Choose **Played through** to undo a drop.
 - **Didn't attend?** Choose **Edit result → Did not attend → Exclude event**. Restore it from **Did not attend** at the bottom of My Stats.

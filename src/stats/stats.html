@@ -29,14 +29,6 @@
   <h1 class="page-title" id="page-title">Your recap</h1>
   <a id="sample-link" href="?sample=1">Preview a sample Top Cut season</a>
   <button id="reset-sample" class="btn-secondary" hidden>Reset sample</button>
-  <section id="review" hidden>
-    <div class="review-head">
-      <div><strong id="review-title">Review your events</strong><p id="review-note"></p></div>
-      <button class="btn-secondary" id="manual-import">Manual import</button>
-      <button class="btn-primary" id="review-toggle" aria-controls="review-list">Review events</button>
-    </div>
-    <div id="review-list" hidden></div>
-  </section>
   <div class="chips" id="type-chips" role="radiogroup" aria-label="Event type" hidden></div>
   <section class="card progress" id="progress" aria-label="Sync progress" hidden>
     <p class="progress-text" id="progress-text" aria-live="polite"></p>
@@ -87,6 +79,12 @@
     <section class="card type-card" aria-labelledby="type-h">
       <h2 class="section-title" id="type-h"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M7 5h12v12"/></svg>Win rate by event type</h2>
       <div class="bars" id="type-bars"></div>
+    </section>
+    <section id="review" hidden>
+      <div class="review-head">
+        <div><strong>Missing an event?</strong><p id="import-note" role="status" hidden></p></div>
+        <button class="btn-secondary" id="manual-import">Manual import</button>
+      </div>
     </section>
     <section class="card events" aria-labelledby="ev-h">
       <h2 class="section-title events-title" id="ev-h"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h1M4 12h1M4 19h1M10 5h10M10 12h10M10 19h10"/></svg>Events</h2>

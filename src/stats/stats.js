@@ -1,7 +1,6 @@
 import { ext } from '../shared/extension.js';
 import { animateRing } from '../shared/ring.js';
 import { tournamentId } from '../lib/import.js';
-import { reviewReasons } from '../lib/review.js';
 import { editSample, resetSample, sampleMode, sampleSeason, stagePanel } from '../shared/stages.js';
 import { stageStats } from '../lib/stats.js';
 import { finishSummary } from '../shared/finishes.js';
@@ -697,45 +696,15 @@ function renderAbsent(recap) {
 if (!sampleMode && location.protocol === 'chrome-extension:') {
   $('sample-link').after(el('a', {href:'../community/share.html', text:'Share 2026 stats (optional)', className:'btn-secondary'}));
 }
-let reviewing = false;
 let importNotice = '';
-function renderReview(recap) {
-  const sync = recap?.sync;
+function renderImport(sync) {
   const panel = $('review');
   panel.hidden = sampleMode || !sync || sync.state === 'syncing';
   if (sync?.state === 'syncing') importNotice = '';
-  if (panel.hidden) return;
-  const complete = sync.state === 'idle' && sync.lastSuccessAt && sync.lastSuccessAt === recap.syncedAt;
-  const key = JSON.stringify(['review',recap.playerName,recap.year]);
-  const pending = complete && localStorage.getItem(key) !== sync.lastSuccessAt;
-  const events = recap.events.map(event => ({event, reasons: reviewReasons(event)}))
-    .sort((a,b) => Number(!!b.reasons.length) - Number(!!a.reasons.length) || b.event.date.localeCompare(a.event.date));
-  const flagged = events.filter(row => row.reasons.length).length;
-  const toggle = $('review-toggle');
-  toggle.hidden = !events.length;
-  toggle.textContent = reviewing ? 'Done reviewing' : 'Review events';
-  toggle.setAttribute('aria-expanded',String(reviewing));
-  toggle.onclick = () => {
-    if (reviewing && complete) localStorage.setItem(key, sync.lastSuccessAt);
-    importNotice = '';
-    reviewing = !reviewing;
-    renderReview(ui.recap);
-  };
-  $('review-title').textContent = reviewing ? 'Review all events' : pending ? 'Sync complete' : 'Missing an event?';
-  $('review-note').textContent = reviewing ? 'Check attendance, drops and Top Cut. Suggestions never change your results.' :
-    pending ? plural(events.length,'event') + ' in your recap. ' + (flagged ? flagged + ' to check first.' : 'Check your results before sharing.') :
-    'Add a tournament using its TCG+ link.';
-  if (importNotice && !reviewing) {
-    $('review-title').textContent = 'Import complete';
-    $('review-note').textContent = importNotice;
-  }
-  const list = $('review-list');
-  list.hidden = !reviewing;
-  list.replaceChildren(...(reviewing ? events.map(({event,reasons}) =>
-    el('div', { className:'review-item' }, [
-      el('div', {}, [el('strong',{text:event.name}), el('p',{text:[formatEventDate(event.date),formatRecord(tally([event])),...reasons].join(' / ')})]),
-      eventTools(event)
-    ])) : []));
+  if (view.content.hidden) view.content.before(panel);
+  else view.bars.closest('section').after(panel);
+  $('import-note').hidden = !importNotice;
+  $('import-note').textContent = importNotice;
 }
 
 const importErrors = {
@@ -789,7 +758,6 @@ function openImport() {
         status.textContent = importErrors[result?.reason] ?? 'Could not read this event. Check TCG+ and try again.';
       } else if (saving) {
         ui.type = 'all';
-        reviewing = false;
         importNotice = 'Added ' + preview.name + ' to your recap.';
         dialog.close();
         render();
@@ -833,7 +801,6 @@ function render() {
   if (sampleMode) document.title = 'Recap - Sample season';
   setText(view.title, sampleMode ? 'Sample season' : `Your ${year} recap`);
   renderHeader(sync, events);
-  renderReview(recap);
   renderBanner(sync, events.length > 0);
   renderChips(keys);
   renderProgress(sync, year);
@@ -844,6 +811,7 @@ function render() {
   renderAbsent(recap);
   if (!events.length && recap?.absent?.length) setText(view.emptyText, 'All events are marked “Did not attend”. Restore them below.');
   view.content.hidden = rows.length === 0;
+  renderImport(sync);
 
   if (rows.length) {
     renderTiles(list);
