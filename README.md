@@ -10,7 +10,7 @@ Recap turns your Bandai TCG+ history into a season map, a breakdown of your resu
 
 **[Update to 1.2.1 in three steps](UPDATE.md)**
 
-1. [Download the update](https://github.com/flxwfps/Recap/archive/refs/heads/main.zip) and unzip it.
+1. [Download the update](https://github.com/flxwfps/Recap/archive/refs/heads/main.zip) and unzip it. On Firefox, copy `firefox/manifest.json` over the extracted folder’s top-level `manifest.json` before continuing.
 2. Copy the files **inside** the new folder into your existing Recap folder. Choose **Replace** when asked.
 3. Click **Reload** beside Recap in [Chrome](UPDATE.md#chrome) or [Firefox](UPDATE.md#firefox).
 
@@ -38,6 +38,8 @@ Keep the folder in place. To update, replace its contents with the latest files 
 ### Install in Firefox
 
 Desktop Firefox 140 or newer
+
+Before loading, copy `firefox/manifest.json` over the top-level `manifest.json` beside `src` and `icons`. Use a separate extracted folder if you also run Chrome. Repeat this copy for each new download.
 
 > [!NOTE]
 > This build is unsigned. Firefox removes it on restart, so you’ll need to repeat these steps each time you reopen Firefox.
