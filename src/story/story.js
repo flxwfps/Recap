@@ -88,7 +88,7 @@ function chapters(events) {
       copy,art:()=>cityMap(cities),map:true});
   }
   if (d.rounds.length) {
-    const copy=strongest ? 'You won '+strongest.wins+' of '+strongest.games+' games in round '+strongest.number+'. Only rounds played at least three times qualify.' : 'Each bar shows your win rate in the games you played that round.';
+    const copy=strongest ? 'You won '+strongest.wins+' of '+strongest.games+' games in round '+strongest.number+'.' : 'Each bar shows your win rate in the games you played that round.';
     pages.push({tag:'Round by round',first:strongest?'Round '+strongest.number:'Your rounds',second:strongest?'stood out.':'in detail.',
       copy,art:()=>bars(d),accent:true});
   }
