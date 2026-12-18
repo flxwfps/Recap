@@ -37,10 +37,16 @@ async function snapshot(){
   if(!result.events.length) reason='No eligible 2026 events found.';
   return reason ? null : result;
 }
+function updateShareButton(){
+  const consent=$('agree');
+  $('send').disabled=busy || !data || consent.disabled || !consent.checked ||
+    number()!==data.membership || !/^[A-Z0-9]{4,32}$/.test(number());
+}
+$('agree').onchange=updateShareButton;
 function preview(){
   $('agree').checked=false;
   $('agree').disabled=!data || !membership;
-  $('send').disabled=!data || !/^[A-Z0-9]{4,32}$/.test(number());
+  updateShareButton();
   $('player').hidden=false;
   $('player').textContent=data ? 'Saved 2026 results for '+data.displayName : reason;
   $('breakdown').hidden=!data;
@@ -150,7 +156,7 @@ $('form').onsubmit=async e=>{
   if(!data || !$('agree').checked || number()!==data.membership || $('send').disabled)return;
   const body=JSON.stringify(data),id=prefix+data.membership;
   busy=true;
-  $('send').disabled=true;
+  $('send').disabled=$('agree').disabled=true;
   try {
     await permission();
     if(body!==JSON.stringify(await snapshot()))throw new Error('Results changed. Reload and review before sharing.');
