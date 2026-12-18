@@ -7,6 +7,7 @@
 - Chrome looks up your TCG+ membership number automatically and keeps leading zeros. If it cannot find a number, use **Open TCG+** to sign in.
 - Check your season totals and expand **Review events** for dates, events, records and placements. The sharing page now matches My Stats.
 - **Share 2026 results** stays disabled until you confirm the results are yours. Each submission requires fresh consent.
+- **Add Top Cut** is available for Regional and Championship Finals placements of 64th or better. Playoff results count only after you confirm them.
 - Find **Missing an event?** and **Manual import** between the win rate chart and Events. Edit results in the table without a separate review step.
 
 ## 1.2.0
