@@ -1,23 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Community stats | Recap</title>
+<html lang="en"><head><meta charset="utf-8"><title>Share 2026 results | Recap</title>
 <link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="share.css">
 <script type="module" src="share.js"></script></head>
 <body><main>
 <a href="../stats/stats.html">Back to My Stats</a>
 <h1>Share your 2026 season</h1>
-<p>Optional. Your recap works even if you never share. Each upload replaces your previous contribution. Syncing does not send updates.</p>
-<p>The Recap developer can see your TCG+ membership number, current display name and individual tournament results. These are stored in Cloudflare D1 for community statistics until you delete them. Only group statistics may be published. Public player rankings would require separate permission.</p>
-<p>Membership numbers are self-reported. Use only your own number. Allow access to recap.laughtale.ca when prompted. Check your name and results below. The preview includes event IDs, dates, types, records, placements, Top Cut results and edit flags. No Bandai sign-in token, password or opponent information is sent.</p>
+<p>Recap’s developer can see your name, player number and results. Only group stats may be published. <a href="https://github.com/flxwfps/Recap/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a></p>
 <form id="form">
-<label for="number">Your TCG+ membership number</label>
+<label for="number">TCG+ membership number</label>
 <input id="number" required maxlength="40" autocomplete="off" placeholder="From your player card">
-<p id="player"></p>
-<details><summary>See exactly what will be shared</summary><pre id="preview"></pre></details>
-<label><input type="checkbox" required id="agree"> These are my results. I agree to share the displayed information with Recap for community statistics.</label>
+<p id="player" role="status">Checking your results…</p>
+<details open><summary>What you’ll share</summary><pre id="preview">Loading your 2026 results…</pre></details>
+<label><input type="checkbox" required id="agree" disabled> I agree to share my results for community stats.</label>
 <button class="btn-primary" id="send" disabled>Share 2026 results</button>
 </form>
 <p role="status" id="status"></p>
-<section><h2>Manage contributions</h2>
-<p>Delete your contribution here before uninstalling or switching browsers. This browser keeps the private key needed to update or delete it. Losing this profile or clearing storage removes your ability to manage the upload. Deleting leaves your local recap intact.</p>
-<div id="saved"></div></section>
+<div id="saved"></div>
 </main></body></html>

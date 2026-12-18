@@ -19,30 +19,58 @@ async function request(key,body) {
   if(response.status!==204) throw new Error('Could not confirm the change. Check your connection and try again.');
 }
 const number=()=>$('number').value.toUpperCase().replace(/[ -]/g,'');
+let reason='', data=null, busy=false;
 async function snapshot(){
   const recap=await getResults(), session=await getSession();
-  if(!session?.token || !session.userName || recap.playerName!==session.userName ||
-    recap.sync.state!=='idle' || !recap.sync.lastSuccessAt || recap.syncedAt!==recap.sync.lastSuccessAt) return null;
-  const data=contribution(recap,number());
-  return data.events.length ? data : null;
+  reason='';
+  if(!session?.token || !session.userName) reason='Sign in to TCG+ and refresh the TCG+ tab.';
+  else if(recap.playerName!==session.userName) reason='Sync the current account in My Stats.';
+  else if(recap.sync.state==='syncing') reason='Sync in progress…';
+  else if(recap.sync.state!=='idle' || !recap.sync.lastSuccessAt || recap.syncedAt!==recap.sync.lastSuccessAt)
+    reason='Open My Stats and click Sync now.';
+  if(reason) return null;
+  const result=contribution(recap,number());
+  if(!result.events.length) reason='No eligible 2026 events found.';
+  return reason ? null : result;
 }
-let data=await snapshot().catch(()=>null);
 function preview(){
   $('agree').checked=false;
-  if(!data){$('player').textContent='Sign in and complete a 2026 sync, then reopen this page.';return;}
+  $('agree').disabled=!data;
+  $('send').disabled=!data || !/^[A-Z0-9]{4,32}$/.test(number());
+  $('player').hidden=!!data;
+  $('player').textContent=reason;
+  const fields='Display name, membership number and 2026 tournament records, including dates, event IDs, placements, Top Cut and edits.';
+  if(!data){
+    $('preview').textContent=fields+' Nothing will be sent until your results are ready.';
+    return;
+  }
   data.membership=number();
-  $('player').textContent=data.displayName+' / '+data.events.length+' events';
-  $('preview').textContent=JSON.stringify(data,null,2);
-  $('send').disabled=!/^[A-Z0-9]{4,32}$/.test(number());
+  const rows=data.events.map(e=>[
+    e.date+' · '+e.type.replaceAll('_',' ')+' #'+e.id,
+    e.wins+'W '+e.losses+'L '+e.draws+'D',
+    e.rank==null?'Unranked':'Place '+e.rank,
+    e.cutWins==null?'No cut recorded':'Top Cut '+e.cutWins+'–'+e.cutLosses,
+    e.adjusted?'Edited':'Unedited',e.manual?'Manual':'Synced'
+  ].join(' · '));
+  $('preview').textContent=[data.displayName+' · '+(data.membership||'Enter your player number')+' · '+rows.length+' events',...rows].join('\n');
+}
+async function refresh(){
+  if(busy)return;
+  try {data=await snapshot();}
+  catch {data=null;reason='Could not read your results. Reload Recap and try again.';}
+  preview();
 }
 $('number').oninput=preview;
-preview();
+await refresh();
+ext().storage.onChanged?.addListener((changes,area)=>{
+  if(area==='session'||(area==='local' && Object.keys(changes).some(k=>!k.startsWith(prefix)))) refresh();
+});
 async function saved(){
   $('saved').replaceChildren();
   for(const [id,value] of Object.entries(await local.get(null))){
     if(!id.startsWith(prefix)) continue;
     const button=document.createElement('button');
-    button.className='btn-secondary';
+    button.className='remove';
     button.textContent=(value.confirmed?'Delete shared results ending in ':'Clear unconfirmed submission ending in ')+id.slice(-4);
     button.onclick=async()=>{
       if(!confirm('Delete this contribution from the community database?'))return;
@@ -63,6 +91,7 @@ $('form').onsubmit=async e=>{
   e.preventDefault();
   if(!data || !$('agree').checked || number()!==data.membership || $('send').disabled)return;
   const body=JSON.stringify(data),id=prefix+data.membership;
+  busy=true;
   $('send').disabled=$('number').disabled=true;
   try {
     await permission();
@@ -72,7 +101,7 @@ $('form').onsubmit=async e=>{
     if(!existing)await local.set({[id]:{key}});
     await request(key,body);
     await local.set({[id]:{key,confirmed:true}});
-    $('status').textContent='Shared. Revisit this page to update or delete your contribution.';
+    $('status').textContent='Shared. Your results are saved.';
   } catch(error){$('status').textContent=error.message;}
-  finally{$('number').disabled=false;preview();await saved();}
+  finally{busy=false;$('number').disabled=false;await refresh();await saved();}
 };
