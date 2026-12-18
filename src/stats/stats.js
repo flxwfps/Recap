@@ -417,7 +417,7 @@ function actions(event, layout) {
       editAttendance(event);
     } });
     menu.replaceChildren(
-      ...(canCut(event) && !event.original ? [el('button', { text: 'Edit Top Cut', onclick: () => {
+      ...(canCut(event) && !event.original ? [el('button', { text: event.cut ? 'Edit Top Cut' : 'Add Top Cut', onclick: () => {
         menu.hidePopover();
         trigger.focus();
         editCut(event);
@@ -451,8 +451,8 @@ function eventTools(event) {
   const tools = [el('button', { type: 'button', text: event.original ? 'Dropped R' + event.rounds.length : 'Edit result',
     'aria-label': 'Edit result for ' + event.name, onclick: () => editAttendance(event) })];
   if (canCut(event) && !event.original) {
-    tools.push(el('button', { type: 'button', text: event.cut ? 'Edit Top Cut' : 'Top Cut',
-      'aria-label': 'Edit Top Cut for ' + event.name, onclick: () => editCut(event) }));
+    tools.push(el('button', { type: 'button', text: event.cut ? 'Edit Top Cut' : 'Add Top Cut',
+      'aria-label': (event.cut ? 'Edit Top Cut for ' : 'Add Top Cut for ') + event.name, onclick: () => editCut(event) }));
   }
   return el('div', { className: 'event-tools' }, tools);
 }
@@ -461,6 +461,7 @@ function editCut(event) {
   const recap = ui.recap;
   const raw = event.imported ?? event;
   const modal = $('cut');
+  $('cut-title').textContent = event.cut ? 'Edit Top Cut' : 'Add Top Cut';
   const swiss = $('cut-swiss'), rounds = $('cut-rounds');
   const place = $('cut-place'), save = $('cut-save'), reset = $('cut-reset');
   const summary = $('cut-summary');
