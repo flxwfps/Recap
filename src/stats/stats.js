@@ -686,18 +686,8 @@ function renderAbsent(recap) {
 }
 
 if (location.protocol === 'chrome-extension:') {
-  document.querySelector('.footer-inner').prepend(el('a', {href:'../community/share.html', text:'Share 2026 stats (optional)', className:'btn-secondary'}));
+  $('page-title').after(el('a', {href:'../community/share.html', text:'Share 2026 stats (optional)', className:'btn-secondary'}));
 }
-const editMode = el('button', {
-  type: 'button', className: 'btn-dark edit-mode', role: 'switch',
-  'aria-checked': 'false', text: 'Edit mode',
-  onclick: () => {
-    const enabled = document.body.classList.toggle('editing');
-    editMode.setAttribute('aria-checked', String(enabled));
-  }
-});
-document.querySelector('.header-actions').prepend(editMode);
-
 let importNotice = '';
 function renderImport(sync) {
   const panel = $('review');
