@@ -72,7 +72,7 @@ After syncing, open **My Stats**. You can edit results directly in the Events ta
 
 ### Record a Top Cut
 
-If TCG+ lists you in the top 32 at a Regional or Championship Finals (Nationals), choose **Top Cut** under the event name. Select the last Swiss round and enter each best-of-three score from your perspective. A win opens the next round. A loss sets your finishing bracket. The editor assumes single elimination from Top 32 without playoff byes.
+If TCG+ lists you in the top 64 at a Regional or Championship Finals (Nationals), **Add Top Cut** is available under the event name. Only use it if you actually played in the playoffs. Your placement alone does not change your results. Select the last Swiss round and enter each best-of-three score from your perspective. A win opens the next round. A loss sets your finishing bracket. The editor assumes single elimination from Top 32 without playoff byes.
 
 For example, a 10–0 Swiss run followed by a 1–2 loss in the Round of 32 gives you **10–1 overall and a Top 32 finish**. Recap replaces any rounds already imported after Swiss. If you know your exact place, enter it for My Stats. The card shows the bracket. Choose **Edit Top Cut → Reset to TCG+** to undo.
 
