@@ -23,11 +23,13 @@ let reason='', data=null, busy=false;
 async function snapshot(){
   const recap=await getResults(), session=await getSession();
   reason='';
-  if(!session?.token || !session.userName) reason='Sign in to TCG+ and refresh the TCG+ tab.';
-  else if(recap.playerName!==session.userName) reason='Sync the current account in My Stats.';
-  else if(recap.sync.state==='syncing') reason='Sync in progress…';
-  else if(recap.sync.state!=='idle' || !recap.sync.lastSuccessAt || recap.syncedAt!==recap.sync.lastSuccessAt)
-    reason='Open My Stats and click Sync now.';
+  if(session?.userName && recap.playerName!==session.userName)
+    reason='Account changed. Sync the current player in My Stats.';
+  else if(recap.sync.state==='syncing') reason='Sync in progress.';
+  else if(!recap.playerName?.trim() || !['idle','signed_out'].includes(recap.sync.state) ||
+          !recap.sync.lastSuccessAt || recap.syncedAt!==recap.sync.lastSuccessAt)
+    reason=session?.token ? 'Open My Stats and click Sync now.' :
+      'No complete sync available. Sign in to TCG+, refresh its tab, then sync in My Stats.';
   if(reason) return null;
   const result=contribution(recap,number());
   if(!result.events.length) reason='No eligible 2026 events found.';
@@ -37,8 +39,8 @@ function preview(){
   $('agree').checked=false;
   $('agree').disabled=!data;
   $('send').disabled=!data || !/^[A-Z0-9]{4,32}$/.test(number());
-  $('player').hidden=!!data;
-  $('player').textContent=reason;
+  $('player').hidden=false;
+  $('player').textContent=data ? 'Saved 2026 results for '+data.displayName : reason;
   const fields='Display name, membership number and 2026 tournament records, including dates, event IDs, placements, Top Cut and edits.';
   if(!data){
     $('preview').textContent=fields+' Nothing will be sent until your results are ready.';
