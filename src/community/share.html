@@ -1,22 +1,45 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Share 2026 results | Recap</title>
-<link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="share.css">
-<script type="module" src="share.js"></script></head>
-<body><main>
-<a href="../stats/stats.html">Back to My Stats</a>
-<h1>Share your 2026 season</h1>
-<p>The Recap developer can see your name, player number and results. Only group stats may be published. <a href="https://github.com/flxwfps/Recap/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a></p>
-<form id="form">
-<label for="number">TCG+ membership number</label>
-<input id="number" required maxlength="40" autocomplete="off" placeholder="Enter if not found">
-<p id="player" role="status">Checking results...</p>
-<p id="preview"></p>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share 2026 results | Recap</title>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../stats/stats.css">
+<link rel="stylesheet" href="../shared/stages.css">
+<link rel="stylesheet" href="share.css">
+<script type="module" src="share.js"></script>
+</head>
+<body>
+<header class="topbar on-dark">
+  <div class="wrap topbar-inner">
+    <span class="wordmark">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="2.5" fill="currentColor"></rect><rect x="13" y="1" width="10" height="10" rx="2.5" fill="currentColor"></rect><rect x="1" y="13" width="10" height="10" rx="2.5" fill="currentColor"></rect><rect x="14" y="14" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect></svg>
+      Recap
+    </span>
+    <div class="header-actions"><a class="btn-dark" href="../stats/stats.html">Back to My Stats</a></div>
+  </div>
+</header>
+<main class="wrap page">
+  <h1 class="page-title">Share your 2026 season</h1>
+  <div class="share-grid">
+    <section class="card stack share-panel">
+      <h2 class="section-title" id="player" role="status">Checking results...</h2>
+      <p id="preview" class="num"></p>
 <details id="breakdown" hidden><summary>Review events</summary>
 <div class="scroll"><table><thead><tr><th>Date</th><th>Event</th><th>W-L-D</th><th>Place</th><th>Cut</th></tr></thead><tbody id="rows"></tbody></table></div>
 </details>
-<label><input type="checkbox" required id="agree" disabled> These are my results. I agree to share them for community stats.</label>
-<button class="btn-primary" id="send" disabled>Share 2026 results</button>
-</form>
-<p role="status" id="status"></p>
-<div id="saved"></div>
-</main></body></html>
+    </section>
+    <form id="form" class="card stack share-panel">
+      <label class="section-title" for="number">TCG+ membership number</label>
+      <input id="number" required maxlength="40" autocomplete="off" placeholder="Enter your player number">
+      <p class="notice">The Recap developer can see your name, player number and results. Only group stats may be published. <a href="https://github.com/flxwfps/Recap/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a></p>
+      <label class="consent"><input type="checkbox" required id="agree" disabled> These are my results. I agree to share them for community stats.</label>
+      <button class="btn-primary" id="send" disabled>Share 2026 results</button>
+      <p role="status" id="status"></p>
+      <div id="saved"></div>
+    </form>
+  </div>
+</main>
+</body>
+</html>
