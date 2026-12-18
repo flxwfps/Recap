@@ -694,6 +694,9 @@ function renderAbsent(recap) {
   $('absent-rows').replaceChildren(...rows);
 }
 
+if (!sampleMode && location.protocol === 'chrome-extension:') {
+  $('sample-link').after(el('a', {href:'../community/share.html', text:'Share 2026 stats (optional)', className:'btn-secondary'}));
+}
 let reviewing = false;
 let importNotice = '';
 function renderReview(recap) {

@@ -4,7 +4,9 @@ Recap is a desktop extension for Chrome and Firefox that builds a yearly recap o
 
 ## The short version
 
-Your data stays in your browser. Recap has no server, no account, no analytics and no ads. Recap never sees your password. The only things that leave your browser are requests to TCG+ for your own history.
+Community sharing is optional. You can use Recap without uploading anything. If you explicitly share, Laugh Tale receives your self-reported TCG+ membership number, current display name, 2026 event IDs, dates, types, records, placements, playoff records, manual import and editing flags. The Recap developer can view individual data in Cloudflare D1 to prepare aggregate statistics. No public individual rankings are authorized. Events can identify you even without a name. Each upload replaces the current contribution. No automatic uploads occur.
+
+A private management key and membership number stay in your browser. The service stores a hash of the key and consent version and time. Delete shared data from Share 2026 stats before uninstalling. Uninstalling does not remove server data. Active records remain until deletion. Backups may persist under Cloudflare retention settings. Cloudflare processes network metadata to operate and protect the service.
 
 ## What Recap reads
 
@@ -15,22 +17,24 @@ Your data stays in your browser. Recap has no server, no account, no analytics a
 
 - **Token and display name**: in `storage.session`, which lives in memory and is cleared when you close the browser. The token is never written to disk by Recap, never logged, and never sent anywhere except api.bandai-tcg-plus.com.
 - **Your recap**: in `storage.local` on your computer. For each counted event: its id, date, name, type, city, region, country, organizer, your final rank, and one letter per round (win, loss, draw or bye). Also your display name and when you last synced. When a new year starts, the previous year's recap is kept alongside it, unchanged.
-- **Drop and attendance adjustments** are stored separately in `storage.local` by display name, year and event ID. Recap saves whether you attended and the last round you selected until you remove the drop or clear extension data. Adjustments stay on this device.
+- **Drop and attendance adjustments** are stored separately in `storage.local` by display name, year and event ID. Recap saves whether you attended and the last round you selected until you remove the drop or clear extension data. Sharing includes adjusted totals and edit flags.
 - **Manual imports.** Recap extracts the event ID from a pasted TCG+ link. It temporarily stores a preview of your results in session storage. Confirmed imports become part of your local recap. Switching accounts can leave the previous player's recap saved locally.
 - **Top Cut and review.** Your last Swiss round, playoff scores and optional placement stay in local extension storage. Recap remembers the last reviewed sync locally. Sample edits use separate tab session storage.
-- **Not kept**: opponent names, opponent membership numbers, your membership number, your password, or your pasted event link. Opponent details in TCG+ responses are discarded as soon as each response is read.
+- **Not kept**: opponent names, opponent membership numbers, your password, or your pasted event link. Opponent details in TCG+ responses are discarded as soon as each response is read.
 
 ## What Recap sends
 
 - **TCG+**: Recap sends requests to api.bandai-tcg-plus.com to read your own event list and match history.
 
-Recap does not sell data, use it for advertising or send it to any other service. Recap uses personal data only to provide your tournament recap, in accordance with the Chrome Web Store User Data Policy, including its Limited Use requirements.
+- **Cloudflare** receives the optional submission at recap.laughtale.ca. Bandai credentials and opponents are never included.
 
 If you choose a card background, Recap processes the image locally in memory. It does not upload it or save it in extension storage. The visible portion is included in copied and downloaded cards.
 
 You can download a CSV or PNG, or copy a card to the clipboard. These copies may contain your display name or results. Check them before sharing. Uninstalling Recap does not erase exported files or clipboard copies.
 
 ## Permissions
+
+- Optional access to recap.laughtale.ca lets Chrome send or delete a contribution when you ask.
 
 - `storage`: to keep your recap and your session as described above.
 - A content script on `www.bandai-tcg-plus.com`: to read the sign-in token and display name the TCG+ site already stores.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2
+
+Desktop Chrome users can review and voluntarily share 2026 results, replace a contribution or delete it from My Stats. Firefox keeps its existing local workflow.
+
 ## 1.1
 
 [How to update without losing your edits](UPDATE.md)
