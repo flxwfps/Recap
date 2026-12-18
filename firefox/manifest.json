@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Recap",
+  "description": "Your year of Bandai TCG+ tournaments, in one recap.",
+  "version": "1.2.1",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Recap",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "type": "module",
+    "scripts": [
+      "src/background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bandai-tcg-plus.com/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "https://recap.laughtale.ca/*"
+  ],
+  "host_permissions": [
+    "https://api.bandai-tcg-plus.com/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "recap@flxwfps.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "authenticationInfo",
+          "websiteContent"
+        ]
+      }
+    }
+  }
+}
