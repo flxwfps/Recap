@@ -75,6 +75,10 @@ async function startSync() {
 
 async function onSession(message) {
   const session = { token: textOrNull(message.token), userName: textOrNull(message.userName), seenAt: new Date().toISOString() };
+  if (session.token && session.userName && typeof message.membership === 'string') {
+    const id = message.membership.toUpperCase().replace(/[ -]/g, '');
+    if (/^[A-Z0-9]{4,32}$/.test(id)) session.membership = id;
+  }
   await setSession(session);
   if (!session.token) return { ok: true };
   const recap = await getRecap();

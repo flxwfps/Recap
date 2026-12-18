@@ -8,12 +8,9 @@
 .share-panel p { margin: 0; }
 .share-panel :is(p, div):empty { display: none; }
 #preview { font: 600 24px/1.25 var(--font-display); letter-spacing: -.02em; }
-#number {
-  width: 100%; min-height: 44px; padding: 10px 14px;
-  background: var(--ground); color: var(--ink); font: inherit;
-  border: 1px solid var(--control-line); border-radius: var(--radius-control);
-}
-.notice, #number::placeholder, .remove, .scroll small { color: var(--muted); }
+.scroll { scrollbar-gutter: stable; padding-right: 6px; }
+.scroll td:nth-child(2) { white-space: normal; overflow-wrap: anywhere; }
+.notice, .remove, .scroll small { color: var(--muted); }
 .notice, .consent { font-size: 14px; }
 .consent { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
 #agree { margin: 3px 0 0; width: 16px; height: 16px; flex: none; }

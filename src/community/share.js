@@ -19,7 +19,8 @@ async function request(key,body) {
   if(response.status===409) throw new Error('This number cannot be updated here. Use the browser that first shared it.');
   if(response.status!==204) throw new Error('Could not confirm the change. Check your connection and try again.');
 }
-const number=()=>$('number').value.toUpperCase().replace(/[ -]/g,'');
+let membership='', generation=0;
+const number=()=>membership;
 let reason='', data=null, busy=false;
 async function snapshot(){
   const recap=await getResults(), session=await getSession();
@@ -38,7 +39,7 @@ async function snapshot(){
 }
 function preview(){
   $('agree').checked=false;
-  $('agree').disabled=!data;
+  $('agree').disabled=!data || !membership;
   $('send').disabled=!data || !/^[A-Z0-9]{4,32}$/.test(number());
   $('player').hidden=false;
   $('player').textContent=data ? 'Saved 2026 results for '+data.displayName : reason;
@@ -69,37 +70,37 @@ function preview(){
     $('rows').append(tr);
   }
 }
-let generation=0, player=null, typed=false;
 async function refresh(){
   if(busy)return;
   const current=++generation;
+  membership='';
+  $('send').disabled=$('agree').disabled=true;
+  $('agree').checked=false;
+  $('connect').hidden=true;
+  $('identity').textContent='Checking TCG+ account...';
   let next;
   try {next=await snapshot();}
   catch {next=null;reason='Could not read your results. Reload Recap and try again.';}
   if(current!==generation || busy)return;
   data=next;
-  if(player!==data?.displayName){
-    player=data?.displayName;
-    $('number').value='';
-    typed=false;
-  }
   preview();
-  if(!data || typed || number())return;
+  if(!next){$('identity').textContent='';$('connect').hidden=false;return;}
   const session=await getSession();
-  let suggestion='';
-  if(session?.token && session.userName===player){
-    suggestion=await ownMembership(session.token,data.events[0].id,{signal:AbortSignal.timeout(5000)}).catch(()=>'');
+  let id='';
+  if(session?.token && session.userName===next.displayName){
+    const history=await ownMembership(session.token,next.events[0].id,{signal:AbortSignal.timeout(5000)}).catch(()=>'');
+    id=history || session.membership || '';
   }
-  if(!suggestion){
-    const matches=Object.entries(await local.get(null)).filter(([id,v])=>id.startsWith(prefix)&&v?.confirmed&&v.player===player);
-    if(matches.length===1)suggestion=matches[0][0].slice(prefix.length);
+  if(!id){
+    const matches=Object.entries(await local.get(null)).filter(([k,v])=>k.startsWith(prefix)&&v?.confirmed&&v.player===next.displayName);
+    if(matches.length===1)id=matches[0][0].slice(prefix.length);
   }
-  if(current===generation && !busy && !typed && suggestion){
-    $('number').value=suggestion;
-    preview();
-  }
+  if(current!==generation || busy)return;
+  membership=/^[A-Z0-9]{4,32}$/.test(id)?id:'';
+  $('identity').textContent=membership?'TCG+ #'+membership:'No membership number found. Refresh TCG+ while signed in, then reopen sharing.';
+  $('connect').hidden=!!membership;
+  preview();
 }
-$('number').oninput=()=>{typed=true;preview();};
 await refresh();
 ext().storage.onChanged?.addListener((changes,area)=>{
   if(area==='session'||(area==='local' && Object.keys(changes).some(k=>!k.startsWith(prefix)))) refresh();
@@ -131,7 +132,7 @@ $('form').onsubmit=async e=>{
   if(!data || !$('agree').checked || number()!==data.membership || $('send').disabled)return;
   const body=JSON.stringify(data),id=prefix+data.membership;
   busy=true;
-  $('send').disabled=$('number').disabled=true;
+  $('send').disabled=true;
   try {
     await permission();
     if(body!==JSON.stringify(await snapshot()))throw new Error('Results changed. Reload and review before sharing.');
@@ -142,5 +143,5 @@ $('form').onsubmit=async e=>{
     await local.set({[id]:{key,confirmed:true,player:data.displayName}});
     $('status').textContent='Shared. Your results are saved.';
   } catch(error){$('status').textContent=error.message;}
-  finally{busy=false;$('number').disabled=false;await refresh();await saved();}
+  finally{busy=false;await refresh();await saved();}
 };

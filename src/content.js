@@ -8,7 +8,8 @@
     try {
       return {
         token: localStorage.getItem('userToken') || null,
-        userName: localStorage.getItem('userName') || null
+        userName: localStorage.getItem('userName') || null,
+        membership: localStorage.getItem('membershipNumber') || localStorage.getItem('membership_number') || null
       };
     } catch {
       return { token: null, userName: null };
@@ -26,11 +27,11 @@
       return;
     }
     const session = readSession();
-    if (lastSent && session.token === lastSent.token && session.userName === lastSent.userName) return;
+    if (lastSent && session.token === lastSent.token && session.userName === lastSent.userName && session.membership === lastSent.membership) return;
     lastSent = session;
     try {
       ext.runtime
-        .sendMessage({ type: 'tcgplusSession', token: session.token, userName: session.userName })
+        .sendMessage({ type: 'tcgplusSession', token: session.token, userName: session.userName, ...(session.token && session.membership ? { membership: session.membership } : {}) })
         .catch(() => {
           lastSent = null;
         });

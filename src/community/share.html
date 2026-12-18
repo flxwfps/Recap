@@ -27,12 +27,13 @@
       <h2 class="section-title" id="player" role="status">Checking results...</h2>
       <p id="preview" class="num"></p>
 <details id="breakdown" hidden><summary>Review events</summary>
-<div class="scroll"><table><thead><tr><th>Date</th><th>Event</th><th>W-L-D</th><th>Place</th><th>Cut</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Event</th><th>W-L-D</th><th>Place</th></tr></thead><tbody id="rows"></tbody></table></div>
 </details>
     </section>
     <form id="form" class="card stack share-panel">
-      <label class="section-title" for="number">TCG+ membership number</label>
-      <input id="number" required maxlength="40" autocomplete="off" placeholder="Enter your player number">
+      <h2 class="section-title">Community stats</h2>
+      <p id="identity" role="status"></p>
+      <a id="connect" href="https://www.bandai-tcg-plus.com/" target="_blank" rel="noopener noreferrer" hidden>Open TCG+</a>
       <p class="notice">The Recap developer can see your name, player number and results. Only group stats may be published. <a href="https://github.com/flxwfps/Recap/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a></p>
       <label class="consent"><input type="checkbox" required id="agree" disabled> These are my results. I agree to share them for community stats.</label>
       <button class="btn-primary" id="send" disabled>Share 2026 results</button>
