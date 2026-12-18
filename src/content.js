@@ -5,11 +5,19 @@
   let timer = null;
 
   function profileNumber(name) {
-    if (!name || !/^\/others\/?$/.test(window.location?.pathname || '')) return null;
-    const text = (document.body?.innerText || '').replace(/\s+/g, ' ');
-    const profile = /(?:^|\s)Nickname\s*:?\s*(.+?)\s*Membership\s*(?:No\.?|Number)\s*:?\s*(\d{4,32})(?!\d)/i.exec(text);
-    return profile && profile[1].trim() === name.trim().replace(/\s+/g, ' ') ? profile[2] : null;
+    if (!name || !/^\/others\/?$/i.test(window.location?.pathname || '')) return null;
+    const clean = value => value.normalize('NFKC').replace(/[\u200b-\u200f\ufeff]/g,'').replace(/\s+/g,' ').trim();
+    const text = clean(document.body?.innerText || '');
+    const label = /Nickname\s*:?\s*(.*?)\s*Membership\s*(?:No\.?|Number)\s*:?\s*(\d{4,32})(?!\d)/i.exec(text);
+    return label && clean(label[1]) === clean(name) ? label[2] : null;
   }
+
+  ext.runtime.onMessage?.addListener((message, sender, respond) => {
+    if (sender.id !== ext.runtime.id || message?.type !== 'recapProfile' ||
+        sender.url !== ext.runtime.getURL('src/community/share.html') ||
+        !/^\/others\/?$/i.test(window.location.pathname)) return;
+    respond({ membership: profileNumber(message.player) });
+  });
 
   const readSession = () => {
     try {

@@ -70,6 +70,27 @@ function preview(){
     $('rows').append(tr);
   }
 }
+// A new tab also runs the current content script after an extension reload.
+const lookups=new Map();
+async function readProfile(player){
+  const tabs=ext().tabs;
+  if(!tabs?.create)return '';
+  const tab=await tabs.create({url:'https://www.bandai-tcg-plus.com/others',active:false});
+  for(let i=0;i<30;i++){
+    const result=await tabs.sendMessage(tab.id,{type:'recapProfile',player},{frameId:0}).catch(()=>null);
+    if(result?.membership){
+      const state=await tabs.get(tab.id).catch(()=>null);
+      if(state && !state.active)await tabs.remove(tab.id).catch(()=>{});
+      return result.membership;
+    }
+    await new Promise(resolve=>setTimeout(resolve,500));
+  }
+  return '';
+}
+function lookup(player){
+  if(!lookups.has(player))lookups.set(player,readProfile(player).catch(()=>''));
+  return lookups.get(player);
+}
 async function refresh(){
   if(busy)return;
   const current=++generation;
@@ -86,25 +107,22 @@ async function refresh(){
   preview();
   if(!next){$('identity').textContent='';$('connect').hidden=false;return;}
   const session=await getSession();
-  let id='';
-  if(session?.token && session.userName===next.displayName){
-    const history=session.membership || await ownMembership(session.token,next.events[0].id,{signal:AbortSignal.timeout(5000)}).catch(()=>'');
-    id=history || session.membership || '';
-  }
-  if(!id){
-    const matches=Object.entries(await local.get(null)).filter(([k,v])=>k.startsWith(prefix)&&v?.confirmed&&v.player===next.displayName);
-    if(matches.length===1)id=matches[0][0].slice(prefix.length);
+  let id=session?.token && session.userName===next.displayName ? session.membership : '';
+  if(!id)id=await lookup(next.displayName);
+  if(current!==generation || busy)return;
+  if(!id && session?.token && session.userName===next.displayName){
+    id=await ownMembership(session.token,next.events[0].id,{signal:AbortSignal.timeout(5000)}).catch(()=>'');
   }
   if(current!==generation || busy)return;
   membership=/^[A-Z0-9]{4,32}$/.test(id)?id:'';
-  $('identity').textContent=membership?'TCG+ #'+membership:'Open Others in TCG+ while signed in. Your number will appear here automatically.';
+  $('identity').textContent=membership?'TCG+ #'+membership:'Sign in to TCG+ with the account shown here.';
   $('connect').hidden=!!membership;
   preview();
 }
-await refresh();
 ext().storage.onChanged?.addListener((changes,area)=>{
   if(area==='session'||(area==='local' && Object.keys(changes).some(k=>!k.startsWith(prefix)))) refresh();
 });
+await refresh();
 async function saved(){
   $('saved').replaceChildren();
   for(const [id,value] of Object.entries(await local.get(null))){
