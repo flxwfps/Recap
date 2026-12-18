@@ -4,7 +4,7 @@
 
 Recap turns your Bandai TCG+ history into a season map, a breakdown of your results, and a card you can share. It runs in desktop Chrome and Firefox. You only need your existing TCG+ account.
 
-**New in 1.2 for desktop Chrome** · After syncing, open **My Stats → Share 2026 stats (optional)**. Enter your own membership number, review the data, consent and allow access to recap.laughtale.ca. The developer can see your name, number and event results. Numbers are self-reported. Only group statistics may be published. Sync never uploads results. Use the same browser profile to update or delete before uninstalling. Lost browser storage means losing your management key. [Privacy details](PRIVACY.md)
+**New in 1.2 for desktop Chrome** · After syncing, open **My Stats → Share 2026 stats (optional)**. Check the suggested membership number or enter yours if blank, review the data, consent and allow access to recap.laughtale.ca. The developer can see your name, number and event results. Numbers are self-reported. Only group statistics may be published. Sync never uploads results. Use the same browser profile to update or delete before uninstalling. Lost browser storage means losing your management key. [Privacy details](PRIVACY.md)
 
 **New in 1.1** · Add Top Cut scores, import missing events and review your season before sharing. [Full changelog](CHANGELOG.md)
 

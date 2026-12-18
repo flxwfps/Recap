@@ -97,3 +97,12 @@ export async function getHistory(token, eventId, { fetchImpl, signal } = {}) {
   if (!isHistoryShape(json?.success)) throw new ChangedError('Match history has an unexpected shape');
   return parseHistory(json.success);
 }
+
+// Read only the signed-in player's field. Never search the round or opponent lists.
+export async function ownMembership(token, eventId, options = {}) {
+  const json = await getJson('/api/user/event/' + encodeURIComponent(eventId) + '/history', token, options);
+  const value = json?.success?.user?.membership_number;
+  if (typeof value !== 'string') return '';
+  const number = value.toUpperCase().replace(/[ -]/g, '');
+  return /^[A-Z0-9]{4,32}$/.test(number) ? number : '';
+}

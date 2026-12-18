@@ -1,3 +1,4 @@
+import {ownMembership} from '../lib/tcgplus.js';
 import {ext} from '../shared/extension.js';
 import {getResults} from '../lib/drops.js';
 import {getSession} from '../lib/store.js';
@@ -41,28 +42,64 @@ function preview(){
   $('send').disabled=!data || !/^[A-Z0-9]{4,32}$/.test(number());
   $('player').hidden=false;
   $('player').textContent=data ? 'Saved 2026 results for '+data.displayName : reason;
-  const fields='Display name, membership number and 2026 tournament records, including dates, event IDs, placements, Top Cut and edits.';
+  $('breakdown').hidden=!data;
+  $('rows').replaceChildren();
   if(!data){
-    $('preview').textContent=fields+' Nothing will be sent until your results are ready.';
+    $('preview').textContent='Your membership number, name and tournament results will appear here after sync.';
     return;
   }
   data.membership=number();
-  const rows=data.events.map(e=>[
-    e.date+' · '+e.type.replaceAll('_',' ')+' #'+e.id,
-    e.wins+'W '+e.losses+'L '+e.draws+'D',
-    e.rank==null?'Unranked':'Place '+e.rank,
-    e.cutWins==null?'No cut recorded':'Top Cut '+e.cutWins+'–'+e.cutLosses,
-    e.adjusted?'Edited':'Unedited',e.manual?'Manual':'Synced'
-  ].join(' · '));
-  $('preview').textContent=[data.displayName+' · '+(data.membership||'Enter your player number')+' · '+rows.length+' events',...rows].join('\n');
+  const totals=['wins','losses','draws'].map(k=>data.events.reduce((sum,e)=>sum+e[k],0));
+  $('preview').textContent=data.events.length+' events  ·  '+totals[0]+'W  '+totals[1]+'L  '+totals[2]+'D';
+  for(const e of data.events){
+    const tr=document.createElement('tr');
+    const label=e.type.replaceAll('_',' ').replace(/\b[a-z]/g,c=>c.toUpperCase());
+    const values=[e.date.slice(5).replace('-','/'),label,[e.wins,e.losses,e.draws].join('–'),
+      e.rank==null?'—':'#'+e.rank,e.cutWins==null?'—':e.cutWins+'–'+e.cutLosses];
+    values.forEach((value,i)=>{
+      const td=document.createElement('td');
+      td.textContent=value;
+      if(i===1){
+        const note=document.createElement('small');
+        note.textContent=['#'+e.id,e.adjusted?'Edited':'',e.manual?'Manual':''].filter(Boolean).join(' · ');
+        td.append(note);
+      }
+      tr.append(td);
+    });
+    $('rows').append(tr);
+  }
 }
+let generation=0, player=null, typed=false;
 async function refresh(){
   if(busy)return;
-  try {data=await snapshot();}
-  catch {data=null;reason='Could not read your results. Reload Recap and try again.';}
+  const current=++generation;
+  let next;
+  try {next=await snapshot();}
+  catch {next=null;reason='Could not read your results. Reload Recap and try again.';}
+  if(current!==generation || busy)return;
+  data=next;
+  if(player!==data?.displayName){
+    player=data?.displayName;
+    $('number').value='';
+    typed=false;
+  }
   preview();
+  if(!data || typed || number())return;
+  const session=await getSession();
+  let suggestion='';
+  if(session?.token && session.userName===player){
+    suggestion=await ownMembership(session.token,data.events[0].id,{signal:AbortSignal.timeout(5000)}).catch(()=>'');
+  }
+  if(!suggestion){
+    const matches=Object.entries(await local.get(null)).filter(([id,v])=>id.startsWith(prefix)&&v?.confirmed&&v.player===player);
+    if(matches.length===1)suggestion=matches[0][0].slice(prefix.length);
+  }
+  if(current===generation && !busy && !typed && suggestion){
+    $('number').value=suggestion;
+    preview();
+  }
 }
-$('number').oninput=preview;
+$('number').oninput=()=>{typed=true;preview();};
 await refresh();
 ext().storage.onChanged?.addListener((changes,area)=>{
   if(area==='session'||(area==='local' && Object.keys(changes).some(k=>!k.startsWith(prefix)))) refresh();
@@ -102,7 +139,7 @@ $('form').onsubmit=async e=>{
     const key=existing?.key ?? generate();
     if(!existing)await local.set({[id]:{key}});
     await request(key,body);
-    await local.set({[id]:{key,confirmed:true}});
+    await local.set({[id]:{key,confirmed:true,player:data.displayName}});
     $('status').textContent='Shared. Your results are saved.';
   } catch(error){$('status').textContent=error.message;}
   finally{busy=false;$('number').disabled=false;await refresh();await saved();}

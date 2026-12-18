@@ -5,12 +5,15 @@
 <body><main>
 <a href="../stats/stats.html">Back to My Stats</a>
 <h1>Share your 2026 season</h1>
-<p>Recap’s developer can see your name, player number and results. Only group stats may be published. <a href="https://github.com/flxwfps/Recap/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a></p>
+<p>The Recap developer can see your name, player number and results. Only group stats may be published. <a href="https://github.com/flxwfps/Recap/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a></p>
 <form id="form">
 <label for="number">TCG+ membership number</label>
-<input id="number" required maxlength="40" autocomplete="off" placeholder="From your player card">
-<p id="player" role="status">Checking your results…</p>
-<details open><summary>What you’ll share</summary><pre id="preview">Loading your 2026 results…</pre></details>
+<input id="number" required maxlength="40" autocomplete="off" placeholder="Enter if not found">
+<p id="player" role="status">Checking results...</p>
+<p id="preview"></p>
+<details id="breakdown" hidden><summary>Review events</summary>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Event</th><th>W-L-D</th><th>Place</th><th>Cut</th></tr></thead><tbody id="rows"></tbody></table></div>
+</details>
 <label><input type="checkbox" required id="agree" disabled> These are my results. I agree to share them for community stats.</label>
 <button class="btn-primary" id="send" disabled>Share 2026 results</button>
 </form>

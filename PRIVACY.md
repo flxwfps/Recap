@@ -10,6 +10,8 @@ A private management key and membership number stay in your browser. The service
 
 ## What Recap reads
 
+- When you open sharing, Recap checks your own event history for your membership number. If unavailable, it can reuse a number saved with a successful submission under the same display name. Check it before sharing. The name and number stay in local extension storage with the management key until you delete the submission or clear storage.
+
 - **Your TCG+ sign-in token and display name.** The TCG+ website stores these in its own local storage after you sign in. Recap's content script reads them on www.bandai-tcg-plus.com so the extension can ask TCG+ for your history on your behalf.
 - **Your TCG+ event list and match history.** Recap requests these from api.bandai-tcg-plus.com, the same server the TCG+ website uses, with your token.
 

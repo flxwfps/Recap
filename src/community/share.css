@@ -14,3 +14,13 @@ button{margin-top:8px}
 #status:empty,#saved:empty{display:none}
 #status{margin-top:12px}
 .remove{background:none;border:0;text-decoration:underline;color:#ccc;font:inherit}
+
+#player{color:#eee;font-weight:600;margin-bottom:2px}
+#preview{color:#b9ef83;font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;max-height:260px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 5px;white-space:nowrap;border-bottom:1px solid #414141}
+th{position:sticky;top:0;background:#252525;color:#bbb}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+small{display:block;color:#aaa}
+[hidden]{display:none!important}
