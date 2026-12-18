@@ -1,6 +1,6 @@
-# Update Recap to 1.2
+# Update Recap to 1.2.1
 
-Already see **Recap 1.2** at the bottom of the extension? You are up to date.
+If the popup says **Recap 1.2** or earlier, follow these steps to get the latest fixes. The new popup says **Recap 1.2.1**.
 
 > [!IMPORTANT]
 > Keep Recap installed. Use the same browser profile and folder as before. Clicking **Remove** or installing a second copy can leave you without your saved edits.
@@ -38,6 +38,6 @@ Open `about:debugging#/runtime/this-firefox` and click **Reload** beside Recap. 
 
 ## Check the update
 
-Close any old Recap tabs, refresh [Bandai TCG+](https://www.bandai-tcg-plus.com/) and open Recap from your browser toolbar. Look for **Recap 1.2** at the bottom. If the old version still appears, check that you copied the files into the folder your browser uses, then reload again.
+Close any old Recap tabs, refresh [Bandai TCG+](https://www.bandai-tcg-plus.com/) and open Recap from your browser toolbar. Look for **Recap 1.2.1** at the bottom. If the old version still appears, check that you copied the files into the folder your browser uses, then reload again.
 
 [First time installing?](README.md#install-recap) · [See what changed](CHANGELOG.md)

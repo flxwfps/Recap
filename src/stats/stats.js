@@ -1,7 +1,7 @@
 import { ext } from '../shared/extension.js';
 import { animateRing } from '../shared/ring.js';
 import { tournamentId } from '../lib/import.js';
-import { editSample, resetSample, sampleMode, sampleSeason, stagePanel } from '../shared/stages.js';
+import { stagePanel } from '../shared/stages.js';
 import { stageStats } from '../lib/stats.js';
 import { finishSummary } from '../shared/finishes.js';
 import {
@@ -121,7 +121,7 @@ function roundsSummary(t) {
 }
 
 function eventUrl(event) {
-  if (sampleMode) return null;
+
   const query = new URLSearchParams({
     applicationOpenFlg: 'false', 'countryCode[]': event.country ?? '', distance: '',
     eventFormatId: '', eventSeriesId: '', favorite: '0', gameFormatId: '', gameTitleId: '',
@@ -386,7 +386,7 @@ function squares(event) {
 }
 
 function eventLink(event, layout) {
-  if (sampleMode) return event.name;
+
   return el('a', { href: eventUrl(event), target: '_blank', rel: 'noopener', dataset: { focusKey: `event-${event.id}-${layout}` } }, [
     event.name,
     el('span', { className: 'visually-hidden', text: ' (opens TCG+ in a new tab)' })
@@ -423,7 +423,7 @@ function actions(event, layout) {
         editCut(event);
       } })] : []),
       choice('Edit result'),
-      ...(sampleMode ? [] : [el('a', { href: eventUrl(event), target: '_blank', rel: 'noopener', text: 'View on TCG+' })])
+      el('a', { href: eventUrl(event), target: '_blank', rel: 'noopener', text: 'View on TCG+' })
     );
     menu.onbeforetoggle = (e) => trigger.setAttribute('aria-expanded', String(e.newState === 'open'));
     menu.showPopover();
@@ -455,12 +455,6 @@ function eventTools(event) {
       'aria-label': 'Edit Top Cut for ' + event.name, onclick: () => editCut(event) }));
   }
   return el('div', { className: 'event-tools' }, tools);
-}
-
-function updateSample(event, patch) {
-  editSample(event, patch);
-  ui.recap = sampleSeason();
-  render();
 }
 
 function editCut(event) {
@@ -526,8 +520,8 @@ function editCut(event) {
   async function commit(clear) {
     save.disabled = reset.disabled = true;
     try {
-      if (sampleMode) updateSample(event, { adjustment: clear ? null : read() });
-      else if (clear) await saveDrop(recap, event, null);
+
+      if (clear) await saveDrop(recap, event, null);
       else await saveCut(recap, event, read());
       modal.close();
     } catch {
@@ -600,10 +594,8 @@ function editAttendance(event) {
   save.onclick = async () => {
     save.disabled = true;
     try {
-      if (sampleMode) {
-        if (absent.checked) updateSample(event, { excluded: true });
-        else if (!full.checked || event.original) updateSample(event, { adjustment: full.checked ? null : last });
-      } else if (absent.checked) await setAbsent(recap, event, true);
+
+      if (absent.checked) await setAbsent(recap, event, true);
       else if (!full.checked || event.original) await saveDrop(recap, event, full.checked ? null : last);
       dialog.close();
     } catch {
@@ -679,8 +671,8 @@ function renderAbsent(recap) {
       onclick: async () => {
         restore.disabled = true;
         try {
-          if (sampleMode) updateSample(event, { excluded: false });
-          else await setAbsent(recap, event, false);
+
+          await setAbsent(recap, event, false);
         } catch {
           restore.textContent = 'Restore failed. Retry';
           restore.disabled = false;
@@ -693,13 +685,13 @@ function renderAbsent(recap) {
   $('absent-rows').replaceChildren(...rows);
 }
 
-if (!sampleMode && location.protocol === 'chrome-extension:') {
-  $('sample-link').after(el('a', {href:'../community/share.html', text:'Share 2026 stats (optional)', className:'btn-secondary'}));
+if (location.protocol === 'chrome-extension:') {
+  $('page-title').after(el('a', {href:'../community/share.html', text:'Share 2026 stats (optional)', className:'btn-secondary'}));
 }
 let importNotice = '';
 function renderImport(sync) {
   const panel = $('review');
-  panel.hidden = sampleMode || !sync || sync.state === 'syncing';
+  panel.hidden = !sync || sync.state === 'syncing';
   if (sync?.state === 'syncing') importNotice = '';
   if (view.content.hidden) view.content.before(panel);
   else view.bars.closest('section').after(panel);
@@ -798,8 +790,8 @@ function render() {
   ui.shown = rows.map((row) => row.event);
 
   document.title = `Recap – your ${year} recap`;
-  if (sampleMode) document.title = 'Recap - Sample season';
-  setText(view.title, sampleMode ? 'Sample season' : `Your ${year} recap`);
+
+  setText(view.title, `Your ${year} recap`);
   renderHeader(sync, events);
   renderBanner(sync, events.length > 0);
   renderChips(keys);
@@ -837,22 +829,10 @@ for (const button of view.sortButtons) {
   });
 }
 
-if (sampleMode) {
-  $('sample-link').href = 'stats.html';
-  $('sample-link').textContent = 'Return to my stats';
-  $('reset-sample').hidden = false;
-  $('reset-sample').onclick = () => {
-    resetSample();
-    ui.type = 'all';
-    ui.recap = sampleSeason();
-    render();
-  };
-  $('story').href = '../story/story.html?sample=1';
-  view.syncNow.hidden = view.makeCard.hidden = view.exportCsv.hidden = true;
-} else onResultsChange((recap) => {
+onResultsChange((recap) => {
   ui.recap = recap;
   render();
 });
 
-ui.recap = sampleMode ? sampleSeason() : await getResults();
+ui.recap = await getResults();
 render();

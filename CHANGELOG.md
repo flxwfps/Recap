@@ -1,8 +1,19 @@
 # Changelog
 
-## 1.2
+## 1.2.1
 
-Desktop Chrome users can review and voluntarily share 2026 results, replace a contribution or delete it from My Stats. Firefox keeps its existing local workflow.
+[Update without losing your edits](UPDATE.md)
+
+- Chrome looks up your TCG+ membership number automatically and keeps leading zeros. If it cannot find a number, use **Open TCG+** to sign in.
+- Check your season totals and expand **Review events** for dates, events, records and placements. The sharing page now matches My Stats.
+- **Share 2026 results** stays disabled until you confirm the results are yours. Each submission requires fresh consent.
+- Find **Missing an event?** and **Manual import** between the win rate chart and Events. Edit results in the table without a separate review step.
+
+## 1.2.0
+
+- Desktop Chrome users can opt in to community stats from My Stats. Syncing never submits results.
+- Share again to replace your submission or delete it from the same browser profile. Firefox keeps its local workflow.
+- Individual results are visible to the developer. Only group statistics may be published. [Privacy details](PRIVACY.md)
 
 ## 1.1
 
@@ -23,7 +34,6 @@ Desktop Chrome users can review and voluntarily share 2026 results, replace a co
 
 ### Other changes
 
-- Try an editable sample season without changing your own results.
 - Improved event labels and section icons. Removed the average loss round from Season Story.
 
 ## 1.0.0

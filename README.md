@@ -4,13 +4,11 @@
 
 Recap turns your Bandai TCG+ history into a season map, a breakdown of your results, and a card you can share. It runs in desktop Chrome and Firefox. You only need your existing TCG+ account.
 
-**New in 1.2 for desktop Chrome** · After syncing, open **My Stats → Share 2026 stats (optional)**. Check the automatically detected membership number, review the data, consent and allow access to recap.laughtale.ca. The developer can see your name, number and event results. Numbers are self-reported. Only group statistics may be published. Sync never uploads results. Use the same browser profile to update or delete before uninstalling. Lost browser storage means losing your management key. [Privacy details](PRIVACY.md)
-
-**New in 1.1** · Add Top Cut scores, import missing events and review your season before sharing. [Full changelog](CHANGELOG.md)
+**Recap 1.2.1** adds automatic TCG+ membership lookup for optional community sharing on desktop Chrome. You can edit your results directly in the Events table. [Full changelog](CHANGELOG.md)
 
 ## Already have Recap?
 
-**[Update to 1.2 in three steps](UPDATE.md)**
+**[Update to 1.2.1 in three steps](UPDATE.md)**
 
 1. [Download the update](https://github.com/flxwfps/Recap/archive/refs/heads/main.zip) and unzip it.
 2. Copy the files **inside** the new folder into your existing Recap folder. Choose **Replace** when asked.
@@ -68,7 +66,7 @@ After syncing, open **My Stats**. You can edit results directly in the Events ta
 
 - **Dropped early?** Choose **Edit result → Dropped** and select the last round you played. That round counts. Later rounds are excluded. Choose **Played through** to undo a drop.
 - **Didn't attend?** Choose **Edit result → Did not attend → Exclude event**. Restore it from **Did not attend** at the bottom of My Stats.
-- **Missing a tournament?** Copy the event link from **My Events** on TCG+. In **My Stats**, choose **Manual import**, paste the link and select **Preview event**. Check the record and tournament type before choosing **Add event**. This works for current-year One Piece events listed on your account with recorded rounds, including tournaments missed by automatic filters.
+- **Missing a tournament?** Copy the event link from **My Events** on TCG+. In **My Stats**, choose **Manual import** just above Events, paste the link and select **Preview event**. Check the record and tournament type before choosing **Add event**. This works for current-year One Piece events listed on your account with recorded rounds, including tournaments missed by automatic filters.
 
 ### Record a Top Cut
 
@@ -76,11 +74,15 @@ If TCG+ lists you in the top 32 at a Regional or Championship Finals (Nationals)
 
 For example, a 10–0 Swiss run followed by a 1–2 loss in the Round of 32 gives you **10–1 overall and a Top 32 finish**. Recap replaces any rounds already imported after Swiss. If you know your exact place, enter it for My Stats. The card shows the bracket. Choose **Edit Top Cut → Reset to TCG+** to undo.
 
-![A sample 10–0 Swiss run and a Round of 32 loss](docs/top-cut.png)
+My Stats shows separate Swiss and Top Cut records once you confirm a Top Cut.
 
-My Stats compares Swiss and Top Cut at confirmed events. The breakdown appears only in My Stats. If you have none, try **Preview a sample Top Cut season**. You can change scores, try drops and see the story update. **Reset sample** restores the examples. Your own results stay separate.
+## Share your 2026 results (optional)
 
-![Sample comparison of Swiss and Top Cut records and win rates](docs/stages.png)
+On desktop Chrome, open **My Stats → Share 2026 stats (optional)**. Recap may open a TCG+ tab to match your nickname and read your membership number. If the number is missing, choose **Open TCG+**, sign in to the matching account and reopen sharing.
+
+Check your name, number and results under **Review events**. Tick **These are my results** and click **Share 2026 results**. Allow access to recap.laughtale.ca if prompted. Syncing alone never submits results. Firefox users can still make cards and export CSVs.
+
+The developer can see individual submissions. Only group stats may be published. Share again to replace your results or delete them from the same browser profile before uninstalling. [Privacy details](PRIVACY.md)
 
 ## Which events count?
 

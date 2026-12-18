@@ -1,5 +1,4 @@
 import { animateRing } from '../shared/ring.js';
-import { sampleMode, sampleSeason } from '../shared/stages.js';
 import { getResults, onResultsChange } from '../lib/drops.js';
 import { ordinal, TYPE_LABEL, winRate, formatPct, formatRecord } from '../lib/stats.js';
 import { season } from './model.js';
@@ -120,7 +119,7 @@ function show(i) {
   const h=el('h1');
   h.append(page.first,el('br'),el(page.accent?'em':'span',page.second));
   section.append(el('span',page.tag,'tag'),h,el('p',page.copy));
-  if (page.final && !sampleMode) {
+  if (page.final) {
     const link=el('a','Make recap card','action');
     link.href='../card/card.html';
     section.append(link);
@@ -163,12 +162,5 @@ document.addEventListener('keydown',e=>{
   if (e.key==='ArrowRight') show(index+1);
   if (e.key==='ArrowLeft') show(index-1);
 });
-if (sampleMode) {
-  $('#exit').href='../stats/stats.html?sample=1';
-  $('#exit').textContent='Back to sample';
-  document.title='Sample season - Recap';
-  update(sampleSeason());
-} else {
-  onResultsChange(update);
-  update(await getResults());
-}
+onResultsChange(update);
+update(await getResults());

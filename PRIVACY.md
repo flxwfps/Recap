@@ -4,7 +4,7 @@ Recap is a desktop extension for Chrome and Firefox that builds a yearly recap o
 
 ## The short version
 
-Community sharing is optional. You can use Recap without uploading anything. If you explicitly share, Laugh Tale receives your self-reported TCG+ membership number, current display name, 2026 event IDs, dates, types, records, placements, playoff records, manual import and editing flags. The Recap developer can view individual data in Cloudflare D1 to prepare aggregate statistics. No public individual rankings are authorized. Events can identify you even without a name. Each upload replaces the current contribution. No automatic uploads occur.
+Community sharing is optional. You can use Recap without uploading anything. If you explicitly share, Laugh Tale receives your automatically detected TCG+ membership number, current display name, 2026 event IDs, dates, types, records, placements, playoff records, manual import and editing flags. The Recap developer can view individual data in Cloudflare D1 to prepare aggregate statistics. No public individual rankings are authorized. Events can identify you even without a name. Each upload replaces the current contribution. No automatic uploads occur.
 
 A private management key and membership number stay in your browser. The service stores a hash of the key and consent version and time. Delete shared data from Share 2026 stats before uninstalling. Uninstalling does not remove server data. Active records remain until deletion. Backups may persist under Cloudflare retention settings. Cloudflare processes network metadata to operate and protect the service.
 
@@ -21,7 +21,7 @@ A private management key and membership number stay in your browser. The service
 - **Your recap**: in `storage.local` on your computer. For each counted event: its id, date, name, type, city, region, country, organizer, your final rank, and one letter per round (win, loss, draw or bye). Also your display name and when you last synced. When a new year starts, the previous year's recap is kept alongside it, unchanged.
 - **Drop and attendance adjustments** are stored separately in `storage.local` by display name, year and event ID. Recap saves whether you attended and the last round you selected until you remove the drop or clear extension data. Sharing includes adjusted totals and edit flags.
 - **Manual imports.** Recap extracts the event ID from a pasted TCG+ link. It temporarily stores a preview of your results in session storage. Confirmed imports become part of your local recap. Switching accounts can leave the previous player's recap saved locally.
-- **Top Cut and review.** Your last Swiss round, playoff scores and optional placement stay in local extension storage. Recap remembers the last reviewed sync locally. Sample edits use separate tab session storage.
+- **Top Cut.** Your last Swiss round, playoff scores and optional placement stay in local extension storage.
 - **Not kept**: opponent names, opponent membership numbers, your password, or your pasted event link. Opponent details in TCG+ responses are discarded as soon as each response is read.
 
 ## What Recap sends

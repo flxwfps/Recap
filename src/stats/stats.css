@@ -356,7 +356,6 @@ th[aria-sort="ascending"] .sort-icon { transform: rotate(180deg); }
   box-sizing:border-box; flex:none; display:block; width:32px; height:32px;
   padding:8px; border-radius:50%; color:#ddd; background:#404040;
 }
-#reset-sample { margin:0 0 16px 16px; padding:7px 14px; font-size:13px; }
 .chips {background:#191919;padding:5px;border-radius:22px;width:fit-content}
 .chip {min-height:35px;border:0;background:none;font-size:13px}
 .pill {background:#161616}
@@ -407,8 +406,6 @@ th[aria-sort="ascending"] .sort-icon { transform: rotate(180deg); }
 #cut footer { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
 #cut footer button { padding-inline:10px; }
 #cut [hidden], #drop [hidden] { display:none!important; }
-#sample-link { display:inline-block; color:var(--muted); margin:0 0 18px; font-size:14px; text-decoration:underline; text-underline-offset:3px; }
-#sample-link:hover { color:var(--ink); }
 #stages { background:#262626; padding:24px; border-radius:24px; border:1px solid #333; }
 #stages p { color:var(--muted); font-size:14px; margin:6px 0 22px; }
 @media(min-width:760px) { #stages .stage-panel { grid-template-columns:1fr 1fr; gap:48px; } }
